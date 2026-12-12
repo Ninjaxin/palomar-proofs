@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DiscreteVoronoiLine.facilityAdvantage_eq",
+    "DiscreteVoronoiLine.facilityAdvantageDistinctDisjoint_eq",
+    "DiscreteVoronoiLine.disproof_maharaj_conjecture1_pointwise",
+    "DiscreteVoronoiLine.disproof_maharaj_conjecture1",
+    "DiscreteVoronoiLine.concrete_counterexample_ell3",
+    "DiscreteVoronoiLine.playerPWins_iff_gameValue"
+  ],
+  "definition_names": [
+    "DiscreteVoronoiLine.pointDist",
+    "DiscreteVoronoiLine.votersWonByP",
+    "DiscreteVoronoiLine.votersWonByQ",
+    "DiscreteVoronoiLine.PlayerPWins",
+    "DiscreteVoronoiLine.PlayerPWinsDisjoint",
+    "DiscreteVoronoiLine.gameValue",
+    "DiscreteVoronoiLine.UniversalWin",
+    "DiscreteVoronoiLine.facilityAdvantage",
+    "DiscreteVoronoiLine.facilityAdvantageDistinctDisjoint",
+    "DiscreteVoronoiLine.expV"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

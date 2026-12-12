@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Conjecture 1 of arXiv:2609.24936v1 and Exact Facility Advantage k*(l) = 2l - 1 in the 1D Discrete Voronoi Game"
+  description: >-
+    Lean 4 formalization and complete resolution of Conjecture 1 of Tamal Maharaj
+    (arXiv:2609.24936v1, September 2026), which conjectured that the facility advantage k*(l)
+    in the one-round discrete Voronoi game on a line equals l + 1 for every l >= 2. We prove
+    the exact closed-form formula k*(l) = 2l - 1 for every l >= 1, refuting Conjecture 1 for
+    every l >= 3. The matching lower bound is realized by unweighted sets of distinct powers
+    of two V_m = {2^0, 2^1, ..., 2^(m-1)} with m = 8l^2 - 10l + 1 (specifically m = 43 for
+    l = 3, k = 4) and responder placements strictly disjoint from P, showing that k*(l) = 2l - 1
+    also holds for distinct voters and disjoint placements.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["cs.DS", "cs.CG", "cs.GT"]
+  msc2020: ["91A05", "68U05", "90B80"]
+
+sources:
+  - title: "Original Lean 4 proof of k*(l) = 2l - 1 and disproof of Conjecture 1 of arXiv:2609.24936v1"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First presentation of the doubling-set lower bound V_m = {2^0, ..., 2^(m-1)}
+      (m = 8l^2 - 10l + 1), proving k*(l) = 2l - 1 for all l >= 1 and refuting Conjecture 1
+      (k*(l) = l + 1 for l >= 2) of arXiv:2609.24936v1 for every l >= 3, even for unweighted
+      distinct voters and disjoint facility placements P cap Q = empty.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "The Facility Advantage in the One-Round Discrete Voronoi Game on a Line"
+    authors:
+      - "Tamal Maharaj"
+    id: "arXiv:2609.24936v1"
+    type: "paper"
+    location: "Sections 1 and 4, Definition 1, Theorem 4.1, Conjecture 1 (https://arxiv.org/abs/2609.24936)"
+    relationship: "background"
+    note: >-
+      Defines the one-round discrete Voronoi game on a line and the facility advantage k*(l),
+      proves k*(l) <= 2l - 1 (Theorem 4.1) and k*(l) >= l + 1 for 2 <= l <= 6 (Theorem 4.2),
+      and poses Conjecture 1 (k*(l) = l + 1 for all l >= 2), which this formalization refutes
+      for all l >= 3. Solution.lean also includes kernel-checked sanity theorems for k*(1) = 1,
+      k*(2) = 3, Proposition 1 (U_4), and Theorem 4.2 (F(2)).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes the one-round discrete Voronoi game on the real line (Section 1) and the
+    facility advantage k*(l) (Definition 1) of arXiv:2609.24936v1 and proves:
+    (1) playerPWins_iff_gameValue, equating PlayerPWins k l V with Gamma_{k,l}(V) >= |V| / 2;
+    (2) facilityAdvantage_eq, proving k*(l) = 2l - 1 for every l >= 1;
+    (3) facilityAdvantageDistinctDisjoint_eq, proving the same threshold 2l - 1 for distinct
+    (unweighted) voter sets and disjoint responder placements P cap Q = empty;
+    (4) disproof_maharaj_conjecture1_pointwise and disproof_maharaj_conjecture1, refuting
+    Conjecture 1 for every l >= 3;
+    (5) concrete_counterexample_ell3, proving Gamma_{4,3}(V_43) < 43/2 on V_43 = {2^0,...,2^42}.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent discovered the doubling-set lower bound
+        V_m = {2^0, ..., 2^(m-1)} (showing single-point inner-gap capture >= c_i - 1), wrote
+        and verified the Lean 4 proof on Lean v4.35.0, and checked it with lake build (--wfail),
+        unused-variable/unused-tactic linters, validate-formalization.rb, check-lean-sources.py,
+        and lake comparator (Lean kernel, con-ron, and nanoda). The human author directed the
+        search, audited the formalization against arXiv:2609.24936v1, and reviewed the proof.
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open conjectures in recent
+        2026 arXiv preprints, verified directly against Sections 1 and 4 and the paper's own
+        examples (U_4 and F(2)).
+  spend_usd: "subscription-based"
+  notes: >-
+    The doubling-set construction and Lean 4 formalization were developed in a human-directed,
+    AI-assisted workflow and independently cross-checked by two external Python/C exact-arithmetic
+    verifiers plus Lean's kernel, con-ron, and nanoda.
+
+fidelity:
+  divergences: >-
+    None known. pointDist, votersWonByP, votersWonByQ, PlayerPWins, gameValue, UniversalWin,
+    and facilityAdvantage directly encode Sections 1 and 4 (Definition 1) of arXiv:2609.24936v1,
+    including multiset voters, real facility positions, ties favoring P, and winning threshold
+    |V|/2. We additionally prove facilityAdvantageDistinctDisjoint_eq for distinct voters and
+    disjoint placements P cap Q = empty, and kernel-check Proposition 1 (U_4) and Theorem 4.2
+    (F(2)) in Solution.lean.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, validate-formalization.rb, check-lean-sources.py, and lake
+    comparator across Lean, con-ron, and nanoda.
+
+alignment:
+  namespace: "DiscreteVoronoiLine"
+  statements:
+    - source: "arXiv:2609.24936v1, Definition 1 and Theorem 4.1 (exact determination k*(l) = 2l - 1)"
+      lean: "DiscreteVoronoiLine.facilityAdvantage_eq"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact closed-form facility advantage k*(l) = 2l - 1 for every l >= 1."
+    - source: "Distinct-voter, disjoint-placement variant of k*(l) = 2l - 1"
+      lean: "DiscreteVoronoiLine.facilityAdvantageDistinctDisjoint_eq"
+      module: "Challenge"
+      status: "proved"
+      note: "Shows k*(l) = 2l - 1 still holds for unweighted sets of distinct voters and P cap Q = empty."
+    - source: "arXiv:2609.24936v1, Section 4.3, Conjecture 1 (pointwise negation for all l >= 3)"
+      lean: "DiscreteVoronoiLine.disproof_maharaj_conjecture1_pointwise"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves k*(l) != l + 1 for every l >= 3."
+    - source: "arXiv:2609.24936v1, Section 4.3, Conjecture 1 (negation)"
+      lean: "DiscreteVoronoiLine.disproof_maharaj_conjecture1"
+      module: "Challenge"
+      status: "proved"
+      note: "Global refutation of Conjecture 1."
+    - source: "Concrete counterexample for l = 3, k = 4 (V_43 = {2^0, ..., 2^42})"
+      lean: "DiscreteVoronoiLine.concrete_counterexample_ell3"
+      module: "Challenge"
+      status: "proved"
+      note: "Certifies Gamma_{4,3}(V_43) < 43/2 and k*(3) = 5 != 4."
+    - source: "Equivalence between PlayerPWins and Gamma_{k,l}(V) >= |V| / 2"
+      lean: "DiscreteVoronoiLine.playerPWins_iff_gameValue"
+      module: "Challenge"
+      status: "proved"
+      note: "Bridges the quantifier formulation PlayerPWins with the max-min game value Gamma_{k,l}(V)."
+
+acknowledgements: >-
+  Mathlib; Tamal Maharaj for arXiv:2609.24936v1; the Palomar Registry and Lean Comparator tooling.
