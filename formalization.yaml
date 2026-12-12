@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Conjecture 3.3 of arXiv:2612.02839v1 (Vertex-Weighted Graph Burning)"
+  description: >-
+    Lean 4 formalization and complete disproof of Conjecture 3.3 of Abdoli Masinan, Ataiy,
+    Mehrabiun, and Rahmani (arXiv:2612.02839v1, December 2026), which conjectured that every
+    connected finite simple vertex-weighted graph G of order n satisfies
+    b_w(G) <= ceil(sqrt(n * w_max)). We construct a 20-vertex tree T_4 with uniform vertex
+    weight 5 and prove b_w(T_4) = 11 > 10 = ceil(sqrt(20 * 5)). More generally, for every
+    m >= 1, the tree T_{3m+1} on n = 15m + 5 vertices with uniform weight W = 4m + 1 satisfies
+    b_w(T_{3m+1}) >= 8m + 3 > (4 / sqrt(15)) * sqrt(n * w_max) >= 1.0327 * sqrt(n * w_max),
+    showing that even the asymptotic upper bound (1 + o(1)) * sqrt(n * w_max) of Theorem 3.6
+    fails without the hypothesis w_max = o(n).
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["cs.DS", "math.CO"]
+  msc2020: ["05C57", "05C05", "05C35"]
+
+sources:
+  - title: "Vertex-Weighted Graph Burning: Bounds and Algorithms"
+    authors:
+      - "Ali Abdoli Masinan"
+      - "Ayda Ataiy"
+      - "Hourieh Mehrabiun"
+      - "Mohammad Reza Rahmani"
+    id: "arXiv:2612.02839v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2612.02839"
+    relationship: "disproves"
+    note: >-
+      Disproves Section 3, Conjecture 3.3 (b_w(G) <= ceil(sqrt(n * w_max))) directly under
+      Definition 2.1 of arXiv:2612.02839v1, and establishes an infinite family of uniformly
+      weighted trees showing that the hypothesis w_max = o(n) in Theorem 3.6 is necessary.
+      Solution.lean also includes a kernel-checked sanity theorem matching Figure 1 of the paper.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes Definition 2.1 of vertex-weighted graph burning and proves:
+    (1) disproof_conjecture_3_3, the exact negation of Conjecture 3.3 of arXiv:2612.02839v1;
+    (2) burningNumber_T4_eq_11, the exact value b_w(T_4) = 11 for the 20-vertex tree T_4 with
+    uniform weight 5 (versus conjectured bound ceil(sqrt(20 * 5)) = 10);
+    (3) infinite_counterexample_family, showing for every m >= 1 that the tree T_{3m+1} on
+    n = 15m + 5 vertices with uniform weight W = 4m + 1 satisfies b_w(T_{3m+1}) >= 8m + 3 >
+    ceil(sqrt(n * w_max)) and 16 * n * w_max < 15 * b_w(T_{3m+1})^2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent discovered the comb-tree counterexample family
+        T_t via computational exploration and analysis, wrote and verified the Lean 4 proof on
+        Lean v4.35.0, and checked it with lake build (--wfail), unused-variable/unused-tactic
+        linters, validate-formalization.rb, check-lean-sources.py, and lake comparator
+        (Lean kernel, con-ron, and nanoda). The human author directed the search, audited the
+        formalization against Definition 2.1, and reviewed the mathematical disproof.
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open conjectures in recent
+        2026 arXiv preprints, verified directly against Definition 2.1 and Figure 1 of the paper.
+  spend_usd: "subscription-based"
+  notes: >-
+    The counterexample family and Lean 4 formalization were developed in a human-directed,
+    AI-assisted workflow and independently cross-checked by two external Python/C verifiers
+    plus Lean's kernel, con-ron, and nanoda.
+
+fidelity:
+  divergences: >-
+    None known. VertexState, LegalStep, burningStep, stateAfter, IsLegalSchedule, CompletesBy,
+    vertexWeightedBurningNumber, and maxWeight directly encode Definition 2.1 of
+    arXiv:2612.02839v1, including concurrent source selection and transmission, skipping rounds
+    (Option.none), and non-decrement of resistance on the activation round. Solution.lean
+    additionally verifies Figure 1 of the paper inside the Lean kernel (figure1_sanity_check).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, validate-formalization.rb, check-lean-sources.py, and lake
+    comparator across Lean, con-ron, and nanoda.
+
+alignment:
+  namespace: "VertexWeightedBurning"
+  statements:
+    - source: "arXiv:2612.02839v1, Section 3, Conjecture 3.3 (negation)"
+      lean: "VertexWeightedBurning.disproof_conjecture_3_3"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact negation of Conjecture 3.3 witnessed by the 20-vertex tree T_4 with uniform weight 5."
+    - source: "Exact vertex-weighted burning number of the counterexample tree T_4 (n = 20, W = 5)"
+      lean: "VertexWeightedBurning.burningNumber_T4_eq_11"
+      module: "Challenge"
+      status: "proved"
+      note: "Establishes b_w(T_4) = 11 > 10 = ceil(sqrt(20 * 5))."
+    - source: "Infinite family of uniformly weighted tree counterexamples T_{3m+1} (m >= 1)"
+      lean: "VertexWeightedBurning.infinite_counterexample_family"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves b_w(T_{3m+1}) >= 8m + 3 > (4 / sqrt(15)) * sqrt(n * w_max) for all m >= 1."
+
+acknowledgements: >-
+  Mathlib; Ali Abdoli Masinan, Ayda Ataiy, Hourieh Mehrabiun, and Mohammad Reza Rahmani for
+  arXiv:2612.02839v1; the Palomar Registry and Lean Comparator tooling.

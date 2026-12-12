@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "VertexWeightedBurning.disproof_conjecture_3_3",
+    "VertexWeightedBurning.burningNumber_T4_eq_11",
+    "VertexWeightedBurning.infinite_counterexample_family"
+  ],
+  "definition_names": [
+    "VertexWeightedBurning.IsActive",
+    "VertexWeightedBurning.LegalStep",
+    "VertexWeightedBurning.burningStep",
+    "VertexWeightedBurning.stateAfter",
+    "VertexWeightedBurning.IsLegalSchedule",
+    "VertexWeightedBurning.CompletesBy",
+    "VertexWeightedBurning.vertexWeightedBurningNumber",
+    "VertexWeightedBurning.maxWeight",
+    "VertexWeightedBurning.combEdge",
+    "VertexWeightedBurning.combTree"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
