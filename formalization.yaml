@@ -24,17 +24,27 @@ classification:
   msc2020: ["05C69", "05C38", "05C35"]
 
 sources:
+  - title: "Original Lean 4 proof of Written on the Wall II (Graffiti.pc) Conjecture 418b"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First presentation of an unconditional proof of Written on the Wall II Conjecture 418b,
+      extending the order hypothesis from n > 3 down to n >= 2 and establishing the strictly
+      stronger sharp additive bound i(G) <= alpha(G[V - A]) + |E(G[N(A)])| + p(G) - 1 for all
+      non-regular connected graphs with nonempty E(G[N(A)]).
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
   - title: "Written on the Wall II: Conjectures of Graffiti.pc (Conjecture 418b)"
     authors:
       - "Ermelinda DeLaViña"
     id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
     type: "web page"
-    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
-    relationship: "proves"
+    location: "Conjecture 418b (https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html)"
+    relationship: "background"
     note: >-
-      Proves open Graffiti.pc Conjecture 418b unconditionally, extending the order hypothesis
-      from n > 3 down to n >= 2 and establishing a strictly stronger sharp additive bound for
-      all non-regular connected graphs.
+      Poses open Graffiti.pc Conjecture 418b, which this formalization proves unconditionally.
     license: "unknown"
     author_endorsement: "not-contacted"
 
