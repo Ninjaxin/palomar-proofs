@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Asymptotic Existence of Weighing Matrices W(4m, w) (Eades 1976 / Geramita-Seberry Thm. 7.17)"
+  description: >-
+    Complete Lean 4 formalization of Eades's 1976 asymptotic existence theorem for weighing
+    matrices (Geramita-Seberry, Theorem 7.17): for every fixed weight w : N, there exists a
+    weighing matrix W(4m, w) for all sufficiently large integers m. The proof combines:
+    (1) anticommuting signed-permutation Clifford families giving W(4 * 2^w, w);
+    (2) odd-order R-symmetric weighing matrices of square weight k^2 via W(7, 4), the
+    Seberry-Whiteman circulant W(p^2 + p + 1, p^2) over GF(p^3) using field trace and the
+    quadratic character on F_p, and Kronecker products;
+    (3) Lagrange's four-square theorem, fourfold Kronecker products, and the 4x4 Goethals-Seidel
+    array giving W(4N, w) with N odd; and
+    (4) Sylvester's Frobenius coin lemma and direct sums to cover all sufficiently large m.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B20", "15B34", "11T06"]
+
+sources:
+  - title: "Some asymptotic existence results for orthogonal designs"
+    authors:
+      - "Peter Eades"
+    id: "https://en.wikipedia.org/wiki/Weighing_matrix"
+    type: "paper"
+    location: "https://en.wikipedia.org/wiki/Weighing_matrix"
+    relationship: "formalizes"
+    note: >-
+      Formalizes Eades (1976), Ars Combin. 1, 109–118, and Geramita–Seberry (1979),
+      Orthogonal Designs: Quadratic Forms and Hadamard Matrices, Theorem 7.17.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e1528c85e79cbeb98f16943eeef9079c068c79e7/FormalConjectures/Wikipedia/WeighingMatrix.lean"
+    relationship: "builds-on"
+    note: >-
+      Matches WeighingMatrix.IsWeighingMatrix and
+      WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic verbatim from
+      google-deepmind/formal-conjectures.
+
+status:
+  scope: >-
+    Formalizes and proves WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic as
+    stated in google-deepmind/formal-conjectures: for every w : ℕ, eventually in Filter.atTop
+    on m, there exists a weighing matrix W(4m, w).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent formalized the Clifford-family,
+        Seberry-Whiteman GF(p^3), Goethals-Seidel 4x4 array, and Frobenius-coin constructions
+        in Lean 4 (v4.35.0), verified with lake build (--wfail), strict unused-variable and
+        unused-tactic linters, validate-formalization.rb, check-lean-sources.py, and lake
+        comparator (Lean, con-ron, and nanoda). The human author selected the problem, directed
+        the workflow, and reviewed the formalization.
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive pair-programming workflow starting from the verbatim formal-conjectures
+        statement.
+  spend_usd: "subscription-based"
+  notes: >-
+    Human-directed, AI-assisted Lean 4 formalization of Eades (1976) / Geramita-Seberry
+    Theorem 7.17, verified mechanically across Lean, con-ron, and nanoda.
+
+fidelity:
+  divergences: >-
+    None known. WeighingMatrix.IsWeighingMatrix and
+    WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic match
+    google-deepmind/formal-conjectures verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict linters,
+    validate-formalization.rb, check-lean-sources.py, and lake comparator across Lean, con-ron,
+    and nanoda.
+
+alignment:
+  namespace: "WeighingMatrix"
+  statements:
+    - source: "Eades (1976) / Geramita–Seberry (1979), Theorem 7.17"
+      lean: "WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic"
+      module: "Challenge"
+      status: "proved"
+      note: "For every fixed weight w, a weighing matrix W(4m, w) exists for all sufficiently large m."
+
+acknowledgements: >-
+  Mathlib; Google DeepMind formal-conjectures for the Lean 4 problem statement; Peter Eades,
+  Anthony V. Geramita, and Jennifer Seberry; the Palomar Registry and Lean Comparator tooling.

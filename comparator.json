@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WeighingMatrix.weighing_matrix_conjecture.variants.asymptotic"
+  ],
+  "definition_names": [
+    "WeighingMatrix.IsWeighingMatrix"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
