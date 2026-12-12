@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Written on the Wall II, Conjecture 418b: independent domination, minimum-degree neighborhood edges, and path cover"
+  description: >-
+    Complete Lean 4 proof of Written on the Wall II (Graffiti.pc) Conjecture 418b: for every
+    finite simple connected graph G on n > 3 vertices,
+    i(G) <= alpha(G[V - A]) + |E(G[N(A)])| * p(G),
+    where i(G) is the independent domination number, A is the set of vertices of minimum degree,
+    N(A) is the open neighborhood of A, E(G[N(A)]) is the set of edges with both endpoints in
+    N(A), and p(G) is the path cover number. We prove the conjecture for all connected graphs on
+    n >= 2 vertices, and for every non-regular connected graph we prove the strictly stronger
+    sharp additive bound i(G) <= alpha(G[V - A]) + |E(G[N(A)])| + p(G) - 1 when E(G[N(A)]) is
+    nonempty (and i(G) <= alpha(G[V - A]) when E(G[N(A)]) is empty).
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C38", "05C35"]
+
+sources:
+  - title: "Written on the Wall II: Conjectures of Graffiti.pc (Conjecture 418b)"
+    authors:
+      - "Ermelinda DeLaViña"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    type: "web page"
+    location: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    relationship: "proves"
+    note: >-
+      Proves open Graffiti.pc Conjecture 418b unconditionally, extending the order hypothesis
+      from n > 3 down to n >= 2 and establishing a strictly stronger sharp additive bound for
+      all non-regular connected graphs.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/WrittenOnTheWallII/GraphConjecture418b.lean"
+    relationship: "builds-on"
+    note: >-
+      All seven helper definitions (IsDominating, IsIndepDominating, IsNIndepDominatingSet,
+      indepDominationNumber, IsPathCover, pathCoverNumber, internalEdges) and the theorem
+      statement conjecture418b match google-deepmind/formal-conjectures (PR #9652) verbatim.
+
+status:
+  scope: >-
+    Proves: (1) WrittenOnTheWallII.GraphConjecture418b.conjecture418b (exact upstream WOWII
+    Conjecture 418b for n > 3); (2) conjecture418b_of_one_lt_card (extension to all n >= 2);
+    and (3) conjecture418b_nonregular_additive (strictly stronger sharp additive bound for all
+    non-regular connected graphs on n >= 2 vertices).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent discovered the vertex-to-edge charging and
+        path-cover sandwiching proof, cross-checked every intermediate lemma computationally on
+        39,475 connected graphs, formalized the proof in Lean 4 (v4.35.0), and verified it with
+        lake build (--wfail), unused-variable/unused-tactic linters, validate-formalization.rb,
+        check-lean-sources.py, and lake comparator (Lean kernel, con-ron, and nanoda). The human
+        author directed the research workflow and reviewed the result.
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open conjectures in Ermelinda
+        DeLaViña's Written on the Wall II catalog.
+  spend_usd: "subscription-based"
+  notes: >-
+    Original proof discovered and formalized in Lean 4 in a human-directed, AI-assisted workflow,
+    and verified mechanically across Lean, con-ron, and nanoda.
+
+fidelity:
+  divergences: >-
+    None known. All definitions and the main theorem conjecture418b match the upstream
+    google-deepmind/formal-conjectures formalization verbatim (open neighborhood N(A); since
+    N(A) is a subset of N[A], the bound also implies the closed-neighborhood reading).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, validate-formalization.rb, check-lean-sources.py, and lake
+    comparator across Lean, con-ron, and nanoda.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture418b"
+  statements:
+    - source: "Written on the Wall II (Graffiti.pc), Conjecture 418b"
+      lean: "WrittenOnTheWallII.GraphConjecture418b.conjecture418b"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact upstream statement for finite simple connected graphs on n > 3 vertices."
+    - source: "Written on the Wall II, Conjecture 418b extended to all n >= 2"
+      lean: "WrittenOnTheWallII.GraphConjecture418b.conjecture418b_of_one_lt_card"
+      module: "Challenge"
+      status: "proved"
+      note: "Holds for every finite simple connected graph on n >= 2 vertices."
+    - source: "Stronger sharp additive bound for non-regular connected graphs"
+      lean: "WrittenOnTheWallII.GraphConjecture418b.conjecture418b_nonregular_additive"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves i(G) <= alpha(G[V - A]) + |E(G[N(A)])| + p(G) - 1 (or + 0 when E(G[N(A)]) is empty)."
+
+acknowledgements: >-
+  Mathlib; Ermelinda DeLaViña for Written on the Wall II (Graffiti.pc); Google DeepMind
+  formal-conjectures for the upstream Lean 4 statement; the Palomar Registry and Lean Comparator
+  tooling.

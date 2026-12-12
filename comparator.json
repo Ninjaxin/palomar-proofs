@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture418b.conjecture418b",
+    "WrittenOnTheWallII.GraphConjecture418b.conjecture418b_of_one_lt_card",
+    "WrittenOnTheWallII.GraphConjecture418b.conjecture418b_nonregular_additive"
+  ],
+  "definition_names": [
+    "SimpleGraph.IsDominating",
+    "SimpleGraph.IsIndepDominating",
+    "SimpleGraph.indepDominationNumber",
+    "SimpleGraph.IsPathCover",
+    "SimpleGraph.pathCoverNumber",
+    "SimpleGraph.internalEdges"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
