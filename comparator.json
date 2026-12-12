@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Jacobson.jacobson_conjecture_of_right_noetherian"
+  ],
+  "definition_names": [
+    "IsRightNoetherianRing",
+    "Jacobson.JacobsonConjectureFor"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
