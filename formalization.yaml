@@ -24,6 +24,17 @@ classification:
   msc2020: ["05C57", "05C05", "05C35"]
 
 sources:
+  - title: "Original Lean 4 disproof of Conjecture 3.3 of arXiv:2612.02839v1"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First presentation of the comb-tree counterexample T_4 (n = 20, W = 5, b_w(T_4) = 11 > 10)
+      and infinite family T_{3m+1} (b_w(T_{3m+1}) >= 8m + 3 > (4 / sqrt(15)) * sqrt(n * w_max))
+      disproving Conjecture 3.3 of arXiv:2612.02839v1 directly under Definition 2.1.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
   - title: "Vertex-Weighted Graph Burning: Bounds and Algorithms"
     authors:
       - "Ali Abdoli Masinan"
@@ -32,13 +43,12 @@ sources:
       - "Mohammad Reza Rahmani"
     id: "arXiv:2612.02839v1"
     type: "paper"
-    location: "https://arxiv.org/abs/2612.02839"
-    relationship: "disproves"
+    location: "Section 3, Conjecture 3.3; Section 2, Definition 2.1 (https://arxiv.org/abs/2612.02839)"
+    relationship: "background"
     note: >-
-      Disproves Section 3, Conjecture 3.3 (b_w(G) <= ceil(sqrt(n * w_max))) directly under
-      Definition 2.1 of arXiv:2612.02839v1, and establishes an infinite family of uniformly
-      weighted trees showing that the hypothesis w_max = o(n) in Theorem 3.6 is necessary.
-      Solution.lean also includes a kernel-checked sanity theorem matching Figure 1 of the paper.
+      Poses Conjecture 3.3 (b_w(G) <= ceil(sqrt(n * w_max))) and gives Definition 2.1 of
+      vertex-weighted graph burning, which this formalization refutes. Solution.lean also
+      includes a kernel-checked sanity theorem matching Figure 1 of the paper.
     license: "unknown"
     author_endorsement: "not-contacted"
 
