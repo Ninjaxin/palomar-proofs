@@ -1,0 +1,133 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Solution to Problem 9.2 of arXiv:2612.03291v1 (W <= (5/3) D for Recaman High-Altitude Walks)"
+  description: >-
+    Lean 4 formalization and complete proof of 3*W <= 5*D (i.e. W <= (5/3)*D) for every
+    unit-step integer walk u : N -> Z and every N, solving open Problem 9.2 of Clement
+    Chardine (arXiv:2612.03291v1, December 2026), which asked to prove W <= c*D for some
+    c < 2 (improving Proposition 7.2's W <= 2*D). Via a height-indexed discharging proof
+    splitting bad heights (D_r = R_r = F_r = 1) into deep-dip Type A heights (forcing
+    D_{r+1} >= 3) and single-dip Type B heights (forcing D_{r-2} >= 1 and forbidding Type B
+    at r - 2), we prove Dial (5/3). Through Chardine's Dial Theorem (Theorem 7.1), this
+    improves the dial reach-rate bound from rho <= 1/3 to rho <= 1/4 and the dial Recaman
+    growth bound from limsup a(N)/N^2 <= 1/6 to limsup a(N)/N^2 <= 1/8.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.CO", "math.NT"]
+  msc2020: ["11B83", "37B10", "68V15"]
+
+sources:
+  - title: "Original Lean 4 proof of W <= (5/3) D solving Problem 9.2 of arXiv:2612.03291v1"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First proof of 3*W <= 5*D (c = 5/3 < 2) for all unit-step integer walks via height-indexed
+      discharging (Type A deep-dip vs Type B single-dip analysis), resolving open Problem 9.2
+      of arXiv:2612.03291v1 and proving Dial (5/3) in Chardine's Section 7 framework.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "Recaman's sequence at high altitude"
+    authors:
+      - "Clement Chardine"
+    id: "arXiv:2612.03291v1"
+    type: "paper"
+    location: "Section 3 (Definition 3.1), Section 7 (Theorem 7.1, Proposition 7.2), Section 9 (Problem 9.2) (https://arxiv.org/abs/2612.03291)"
+    relationship: "background"
+    note: >-
+      Introduces the high-altitude witness relation (Definition 3.1), proves Theorem 7.1 (the
+      dial) and Proposition 7.2 (W <= 2*D), and poses Problem 9.2 (prove W <= c*D for some
+      c < 2), which this formalization resolves with c = 5/3.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes Definition 3.1 (Wit, HasWit) and Section 7 (W, D, Dial) of arXiv:2612.03291v1
+    verbatim (matching the author's Recaman/Dial.lean definitions) and proves:
+    (1) three_mul_W_le_five_mul_D: 3 * W u N <= 5 * D u N for every walk u and every N;
+    (2) W_le_five_thirds_D and dial_five_thirds: W <= (5/3) * D over Q and R (Dial (5/3));
+    (3) chardine_problem_9_2 and chardine_problem_9_2_real: existence of c < 2 with W <= c*D;
+    (4) height_le_of_three_mul_W_le_five_mul_D: 4 * (u N - u 0) <= N + 3 * unwitnessedUp u N.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent discovered the height-indexed discharging
+        argument (Type A vs Type B bad heights yielding 3*W <= 5*D), wrote and verified the
+        Lean 4 proof on Lean v4.35.0, and checked it with lake build (--wfail),
+        unused-variable/unused-tactic linters, validate-formalization.rb, check-lean-sources.py,
+        and lake comparator (Lean kernel, con-ron, and nanoda). The human author directed the
+        search, audited the formalization against arXiv:2612.03291v1 and Recaman/Dial.lean, and
+        reviewed the mathematical proof.
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open problems in fresh
+        December 2026 arXiv preprints, cross-checked verbatim against both the paper HTML and
+        the author's companion Lean definitions.
+  spend_usd: "subscription-based"
+  notes: >-
+    The discharging proof and Lean 4 formalization were developed in a human-directed,
+    AI-assisted workflow and independently cross-checked exhaustively on all 2^20 walks of
+    length <= 20 plus 50,000 random walks up to length 200 (C and Python verifiers), as well
+    as Lean's kernel, con-ron, and nanoda.
+
+fidelity:
+  divergences: >-
+    None known. IsWalk, Wit, HasWit, W, D, and Dial exactly match Definition 3.1 and Section 7
+    of arXiv:2612.03291v1 as well as the author's own Walk, Wit, W, D, and Dial in
+    eyusd/recaman-growth (lean/Recaman/Dial.lean and lean/Recaman/Game.lean).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, validate-formalization.rb, check-lean-sources.py, and lake
+    comparator across Lean, con-ron, and nanoda.
+
+alignment:
+  namespace: "Chardine261203291"
+  statements:
+    - source: "arXiv:2612.03291v1, Section 9, Problem 9.2 (exact integer bound 3*W <= 5*D)"
+      lean: "Chardine261203291.three_mul_W_le_five_mul_D"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves 3 * W u N <= 5 * D u N for every +-1 walk u and every N."
+    - source: "arXiv:2612.03291v1, Section 7, Dial (5/3) (improving Proposition 7.2's Dial 2)"
+      lean: "Chardine261203291.dial_five_thirds"
+      module: "Challenge"
+      status: "proved"
+      note: "Matches Chardine's Dial (c : R) predicate at c = 5/3 < 2."
+    - source: "arXiv:2612.03291v1, Section 9, Problem 9.2 (rational and real statements)"
+      lean: "Chardine261203291.chardine_problem_9_2_real"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves existence of c < 2 with W <= c*D for all walks and all N (also proved over Q in chardine_problem_9_2 and W_le_five_thirds_D)."
+    - source: "Quantitative height bound corresponding to Dial (5/3) (rho <= 1/4)"
+      lean: "Chardine261203291.height_le_of_three_mul_W_le_five_mul_D"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves 4 * (u N - u 0) <= N + 3 * unwitnessedUp u N."
+
+acknowledgements: >-
+  Mathlib; Clement Chardine for arXiv:2612.03291v1 and eyusd/recaman-growth; the Palomar
+  Registry and Lean Comparator tooling.

@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Chardine261203291.hasWit_iff",
+    "Chardine261203291.three_mul_W_le_five_mul_D",
+    "Chardine261203291.W_le_five_thirds_D",
+    "Chardine261203291.dial_five_thirds",
+    "Chardine261203291.chardine_problem_9_2",
+    "Chardine261203291.chardine_problem_9_2_real",
+    "Chardine261203291.height_le_of_three_mul_W_le_five_mul_D"
+  ],
+  "definition_names": [
+    "Chardine261203291.IsWalk",
+    "Chardine261203291.Wit",
+    "Chardine261203291.HasWit",
+    "Chardine261203291.WSet",
+    "Chardine261203291.W",
+    "Chardine261203291.DSetAll",
+    "Chardine261203291.D",
+    "Chardine261203291.Dial",
+    "Chardine261203291.unwitnessedUp"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
