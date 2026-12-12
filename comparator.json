@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA206911.conjecture_1",
+    "OeisA206911.conjecture_2"
+  ],
+  "definition_names": [
+    "OeisA206911.a",
+    "OeisA206911.diff",
+    "OeisA206911.count3",
+    "OeisA206911.count2"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

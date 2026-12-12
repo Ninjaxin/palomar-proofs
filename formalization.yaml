@@ -1,0 +1,132 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A206911: differences and limiting density ratio of harmonic-logarithm joint rankings"
+  description: >-
+    Formalization and complete Lean 4 proof of both conjectures of Clark Kimberling on
+    OEIS A206911, the sequence a(n) = n + floor(exp(H_n) - 1) giving the position of the
+    n-th harmonic partial sum H_n when jointly ranked with {log(k + 1) : k >= 1}. We prove
+    that every first difference d(n) = a(n + 1) - a(n) for n >= 1 equals 2 or 3, and that
+    the ratio count3(N) / count2(N) converges as N -> infinity to
+    (exp(gamma) - 1) / (2 - exp(gamma)) in (3.5, 3.6).
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B83", "11Y60"]
+
+sources:
+  - title: "OEIS A206911: Position of n-th partial sum of the harmonic series when jointly ranked with {log(k+1)}"
+    contributors:
+      - name: "Clark Kimberling"
+        role: "problem-proposer"
+    id: "https://oeis.org/A206911"
+    type: "web page"
+    location: "https://oeis.org/A206911"
+    relationship: "formalizes"
+    note: >-
+      Source of the sequence definition a(n) and both conjectures stated in Challenge.lean
+      and proved in Solution.lean (conjecture_1 and conjecture_2, proposed Feb 13 2012).
+    license: "CC BY-SA 4.0"
+    author_endorsement: "not-contacted"
+  - title: "OEIS Open: How many conjectures can language models turn into theorems?"
+    authors:
+      - "Tom Adamczewski"
+    id: "arXiv:2608.11941"
+    type: "paper"
+    location: "https://arxiv.org/abs/2608.11941"
+    relationship: "independently-proves"
+    note: >-
+      Independently resolved both OEIS A206911 conjectures in the OEIS Open benchmark.
+      The proof in Solution.lean was developed independently without consulting the proofs
+      in arXiv:2608.11941, using monotonicity of H_n - log(n + 1/2) and
+      H_n - log(n + 1/2) - 1/(16 n^2) evaluated at n = 12 to bound the Euler-Mascheroni
+      constant gamma.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/2055e5adadae0b2e392365938faa82ef6f1464f0/FormalConjectures/OEIS/206911.lean"
+    relationship: "builds-on"
+    note: >-
+      The definitions a, diff, count3, count2 and the theorem statements conjecture_1 and
+      conjecture_2 in Challenge.lean are copied verbatim from formal-conjectures
+      (Apache-2.0), where both conjectures are stated with sorry.
+
+status:
+  scope: >-
+    Formalizes and proves both conjectures on OEIS A206911 as stated in
+    google-deepmind/formal-conjectures: (1) conjecture_1, that diff n = 2 or diff n = 3
+    for all n >= 1; and (2) conjecture_2, that there exists l in (3.5, 3.6) such that
+    count3 N / count2 N tends to l as N -> infinity (witnessed explicitly by
+    l = (exp(gamma) - 1) / (2 - exp(gamma))).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent derived and wrote the Lean 4 proofs,
+        ported them to a standalone Lean v4.35.0 Palomar repository, and verified them
+        with lake build (--wfail), unused-variable/unused-tactic linters, #print axioms,
+        and lake comparator; the human author selected the problem, directed the workflow,
+        and reviewed the statements and proof walkthrough.
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive pair-programming workflow starting from the verbatim formal-conjectures
+        statements, verifying each proof with strict compiler flags and standard-axiom
+        checks.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author chose OEIS A206911 from formal-conjectures, required verbatim
+    preservation of the target statements and standard-axiom verification, and directed an
+    AI coding agent to derive, formalize, and package the proofs.
+
+fidelity:
+  divergences: >-
+    None known. All definitions (a, diff, count3, count2) and both theorem statements
+    (conjecture_1, conjecture_2) in Challenge.lean and Solution.lean match
+    FormalConjectures/OEIS/206911.lean in google-deepmind/formal-conjectures at commit
+    2055e5adadae0b2e392365938faa82ef6f1464f0 verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build, unused-variable and unused-tactic
+    linters, #print axioms (only propext, Classical.choice, Quot.sound), and lake
+    comparator. No independent human peer review beyond the author's inspection.
+
+alignment:
+  namespace: "OeisA206911"
+  statements:
+    - source: "OEIS A206911, Conjecture 1 (Clark Kimberling, Feb 13 2012)"
+      lean: "OeisA206911.conjecture_1"
+      module: "Challenge"
+      status: "proved"
+      note: "For all n >= 1, diff n = 2 or diff n = 3."
+    - source: "OEIS A206911, Conjecture 2 (Clark Kimberling, Feb 13 2012)"
+      lean: "OeisA206911.conjecture_2"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        Exists l in (3.5, 3.6) such that (count3 N : R) / (count2 N : R) -> l as N -> atTop,
+        proved with l = (exp(gamma) - 1) / (2 - exp(gamma)).
+
+acknowledgements: >-
+  Mathlib; Google DeepMind formal-conjectures for the Lean 4 problem statements;
+  OEIS (Clark Kimberling) for proposing A206911 and its conjectures; the Palomar Registry
+  and Lean Comparator tooling.
