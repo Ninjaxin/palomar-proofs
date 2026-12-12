@@ -10,8 +10,8 @@ Every branch uses Palomar's default root layout (`Challenge.lean`, `Solution.lea
 
 | Branch | Result | Pinned Commit SHA |
 |---|---|---|
-| [`arxiv-2612-02839-burning`](https://github.com/Ninjaxin/palomar-proofs/tree/arxiv-2612-02839-burning) | **Disproof of Conjecture 3.3 of `arXiv:2612.02839v1`** (*Vertex-Weighted Graph Burning*, Dec 1, 2026): exact 20-vertex tree counterexample $b_w(T_4) = 11 > 10 = \lceil\sqrt{20 \cdot 5}\rceil$ and infinite family $b_w(T_{3m+1}) > \frac{4}{\sqrt{15}}\sqrt{n w_{\max}}$ | `dff5b9b7da2681f2c2e6228243c2914421c6293e` |
-| [`wowii-conjecture-418b`](https://github.com/Ninjaxin/palomar-proofs/tree/wowii-conjecture-418b) | **Proof of *Written on the Wall II* (Graffiti.pc) Conjecture 418b** (`i(G) ≤ α(G[V-A]) + \|E(G[N(A)])\| · p(G)` for connected graphs), extended to all $n \ge 2$ with a strictly stronger sharp additive bound for non-regular graphs | `ed2c8935960b9e2b74aa947eed86b659ac8a0721` |
+| [`arxiv-2612-02839-burning`](https://github.com/Ninjaxin/palomar-proofs/tree/arxiv-2612-02839-burning) | **Disproof of Conjecture 3.3 of `arXiv:2612.02839v1`** (*Vertex-Weighted Graph Burning*, Dec 1, 2026): exact 20-vertex tree counterexample $b_w(T_4) = 11 > 10 = \lceil\sqrt{20 \cdot 5}\rceil$ and infinite family $b_w(T_{3m+1}) > \frac{4}{\sqrt{15}}\sqrt{n w_{\max}}$ | `92f7fa197b22b950f95bd3c23eaa5be83cc4c0ff` |
+| [`wowii-conjecture-418b`](https://github.com/Ninjaxin/palomar-proofs/tree/wowii-conjecture-418b) | **Proof of *Written on the Wall II* (Graffiti.pc) Conjecture 418b** (`i(G) ≤ α(G[V-A]) + \|E(G[N(A)])\| · p(G)` for connected graphs), extended to all $n \ge 2$ with a strictly stronger sharp additive bound for non-regular graphs | `8fde2fa08b0ec0fc92357c959d43ac97f28a2524` |
 
 ### Formalizations of Unclaimed `research solved` Theorems (`google-deepmind/formal-conjectures`)
 
