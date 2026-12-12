@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OeisA228304.conjecture_1",
+    "OeisA228304.conjecture_2"
+  ],
+  "definition_names": [
+    "OeisA228304.a",
+    "OeisA228304.c"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
