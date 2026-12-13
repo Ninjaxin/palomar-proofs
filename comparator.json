@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SubquarticHarmonicSaturation.subquartic_saturation_le_harmonic",
+    "SubquarticHarmonicSaturation.connected_subquartic_saturation_le_harmonic"
+  ],
+  "definition_names": [
+    "SubquarticHarmonicSaturation.IsEdgeMatching",
+    "SubquarticHarmonicSaturation.IsMaximalEdgeMatching",
+    "SubquarticHarmonicSaturation.saturationNumber",
+    "SubquarticHarmonicSaturation.harmonicIndex"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

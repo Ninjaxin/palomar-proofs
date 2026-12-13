@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Conjecture 1 of arXiv:2606.15761v3 (Saturation Number <= Harmonic Index for All Subquartic Graphs)"
+  description: >-
+    Lean 4 formalization and complete proof of Conjecture 1 (Section 5) of Chakshu Gupta
+    (arXiv:2606.15761v3, June 2026), which conjectured that every connected finite simple
+    graph G of maximum degree at most 4 satisfies mu*(G) <= H(G), where mu*(G) is the
+    matching saturation number (minimum cardinality of a maximal matching) and H(G) =
+    sum_{uv in E(G)} 2/(d(u) + d(v)) is the harmonic index. We prove the stronger inequality
+    mu*(G) <= H_f(G) <= H(G) for every finite simple subquartic graph (including empty,
+    edgeless, and disconnected graphs), where H_f lowers the single edge weight f(2,3) from
+    2/5 to 47/120 while preserving exact equality on both regular graphs and the subdivided
+    star S_4, via strong induction on |E(G)| and exact local matching-deletion discharging.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C35", "05C70", "05C09", "68V15"]
+
+sources:
+  - title: "Original Lean 4 proof of Conjecture 1 of arXiv:2606.15761v3 (mu*(G) <= H(G) for all subquartic graphs)"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First proof of Gupta's Subquartic Harmonic-Saturation Conjecture (Conjecture 1 of
+      arXiv:2606.15761v3), extended to all finite simple graphs with Delta(G) <= 4. Uses a
+      modified harmonic potential H_f lowering f(2,3) from 2/5 to 47/120 and a three-phase
+      local matching-deletion induction (Phase 1 leaves, Phase 2 degree-2 vertices, Phase 3
+      {3,4}-graphs) with exact integer-scaled rational discharging.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "Sharp bounds between the saturation number and the harmonic index"
+    authors:
+      - "Chakshu Gupta"
+    id: "arXiv:2606.15761v3"
+    type: "paper"
+    location: "Section 1 (Definitions) and Section 5 (Conjecture 1: Subquartic graphs) (https://arxiv.org/abs/2606.15761)"
+    relationship: "background"
+    note: >-
+      Studies TxGraffiti's conjecture mu*(G) <= H(G), proves sharp two-sided bounds on trees
+      and equality for regular graphs, checks all subquartic graphs up to 11 vertices, and
+      poses Conjecture 1 (every connected graph with Delta(G) <= 4 satisfies mu*(G) <= H(G)),
+      which this formalization resolves unconditionally.
+    license: "CC-BY-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes IsEdgeMatching, IsMaximalEdgeMatching, saturationNumber (mu*(G)), and
+    harmonicIndex (H(G)) verbatim from arXiv:2606.15761v3 and proves:
+    (1) subquartic_saturation_le_harmonic: (saturationNumber G : Q) <= harmonicIndex G for
+    every finite simple graph G with maximum degree <= 4;
+    (2) connected_subquartic_saturation_le_harmonic: exact statement of Conjecture 1 for
+    connected finite simple subquartic graphs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent discovered the modified harmonic weight
+        f(2,3) = 47/120 and three-phase local matching-deletion discharging proof, verified
+        all case bounds exhaustively in C/Python, wrote and verified the 7,390-line Lean 4
+        proof on Lean v4.35.0, and checked it with lake build (--wfail),
+        unused-variable/unused-tactic linters, Palomar live metadata validators, and lake
+        comparator --paranoid across 6 independent checkers. The human author directed the
+        research workflow, audited novelty and definitions against arXiv:2606.15761v3, and
+        reviewed the results.
+      cost:
+        wall_time: "under 4 hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open conjectures in 2026
+        arXiv combinatorics preprints.
+  spend_usd: "subscription-based"
+  notes: >-
+    The discharging proof and Lean 4 formalization were developed in a human-directed,
+    AI-assisted workflow and verified mechanically by Lean's kernel and independent
+    external checkers.
+
+fidelity:
+  divergences: >-
+    None known. IsEdgeMatching, IsMaximalEdgeMatching, saturationNumber, and harmonicIndex
+    match Section 1 and Section 5 of arXiv:2606.15761v3 verbatim. Kernel-checked sanity
+    lemmas verify exact values on empty, edgeless, K_2, P_3, P_4 (mu* = 1 != nu = 2),
+    K_{1,4}, C_5, and K_4.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, Palomar live source_requirements and submission_contract checks,
+    and lake comparator across Lean and independent external checkers.
+
+alignment:
+  namespace: "SubquarticHarmonicSaturation"
+  statements:
+    - source: "Stronger disconnected-capable form of arXiv:2606.15761v3 Conjecture 1"
+      lean: "SubquarticHarmonicSaturation.subquartic_saturation_le_harmonic"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves mu*(G) <= H(G) for every finite simple graph with Delta(G) <= 4."
+    - source: "arXiv:2606.15761v3, Section 5, Conjecture 1 (verbatim)"
+      lean: "SubquarticHarmonicSaturation.connected_subquartic_saturation_le_harmonic"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves mu*(G) <= H(G) for every connected finite simple graph with Delta(G) <= 4."
+
+acknowledgements: >-
+  Mathlib; Chakshu Gupta for arXiv:2606.15761v3; the Palomar Registry and Lean Comparator
+  tooling.
