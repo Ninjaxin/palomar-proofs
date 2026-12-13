@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Conjecture 6.12 of arXiv:2612.14686v1 (Modulo-4 Periodicity of c(2^n) for Overpartition Missing-Integer Parity Bias)"
+  description: >-
+    Lean 4 formalization and complete unconditional proof of Conjecture 6.12 of Bipul Kumar
+    Sarmah and Gitartha Kalita (arXiv:2612.14686v1, December 2026). For the alternating
+    divisor-square sum c(N) = sum_{k=1}^{floor(sqrt(N-1))} (-1)^k d(N - k^2), we prove that
+    for every integer n >= 2, c(2^n) mod 4 is 0, 1, 2, 1 according as n mod 4 is 0, 1, 2, 3,
+    and hence c(2^{n+4}) === c(2^n) (mod 4). The proof establishes an exact Zagier-style
+    combinatorial bijection identity showing S_odd(2^t) === 2 (mod 4) for all t >= 2,
+    derives the step-2 recurrence c(2^{n+2}) === c(2^n) + 2*[n even] (mod 4), and closes
+    by strong induction. Combined with Theorems 6.8 and 6.9 of arXiv:2612.14686v1, this
+    completes the modulo-32 characterization of the missing-integer parity bias in
+    overpartitions.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11P83", "11P81", "11P82", "68V15"]
+
+sources:
+  - title: "Original Lean 4 proof of Conjecture 6.12 of arXiv:2612.14686v1 via Zagier-style divisor-square bijections"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First unconditional proof of Conjecture 6.12 of Sarmah and Kalita (arXiv:2612.14686v1,
+      computationally checked up to n <= 30 in the paper). Uses explicit piecewise-linear
+      combinatorial bijections to prove S_odd(2^t) === 2 (mod 4) for all t >= 2, deduces the
+      step-2 congruence c(2^{n+2}) === c(2^n) + 2*[n even] (mod 4) via d(4m) mod 4, and
+      establishes c(2^n) mod 4 for all n >= 2.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "Higher 2-adic Congruences for the parity bias of missing Integers in Overpartitions"
+    authors:
+      - "Bipul Kumar Sarmah"
+      - "Gitartha Kalita"
+    id: "arXiv:2612.14686v1"
+    type: "paper"
+    location: "Section 6 (Equation 6.2, Theorems 6.8 and 6.9, Conjecture 6.12) (https://arxiv.org/abs/2612.14686)"
+    relationship: "background"
+    note: >-
+      Introduces the auxiliary sum c(n) = sum_{k=1}^{floor(sqrt(n-1))} (-1)^k d(n - k^2) in
+      the modulo-32 expansion of the missing-integer parity bias M-bar(n), proves Theorems 6.8
+      and 6.9, and poses Conjecture 6.12 for c(2^n) mod 4 (verified numerically for n <= 30),
+      which this formalization resolves unconditionally.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes divisorCount (d(m)), c(N), and S_odd(N) verbatim from Section 6 of
+    arXiv:2612.14686v1 and proves:
+    (1) S_odd_two_pow_mod_four: S_odd (2 ^ t) % 4 = 2 for all t >= 2;
+    (2) c_two_pow_add_two_mod_four: c (2 ^ (n + 2)) === c (2 ^ n) + (if Even n then 2 else 0) [ZMOD 4];
+    (3) conjecture_6_12_mod_four and conjecture_6_12: exact residue of c (2 ^ n) mod 4 for all n >= 2;
+    (4) conjecture_6_12_periodic: c (2 ^ (n + 4)) === c (2 ^ n) [ZMOD 4] for all n >= 2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent discovered the piecewise-linear Zagier-style
+        bijection proving S_odd(2^t) === 2 (mod 4) and the step-2 recurrence for c(2^n) mod 4,
+        wrote and verified the Lean 4 proof on Lean v4.35.0, and checked it with lake build
+        (--wfail), unused-variable/unused-tactic linters, Palomar live metadata validators,
+        and lake comparator (Lean kernel, con-ron, nanoda, lean4lean, con-leche, and
+        leanchecker-paranoid). The human author directed the search strategy, audited the
+        formal statement against Section 6 and Conjecture 6.12 of arXiv:2612.14686v1, and
+        reviewed the results.
+      cost:
+        wall_time: "under 2 hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open conjectures in fresh
+        December 2026 arXiv preprints, cross-checked verbatim against the paper HTML.
+  spend_usd: "subscription-based"
+  notes: >-
+    The combinatorial bijection proof and Lean 4 formalization were developed in a
+    human-directed, AI-assisted workflow and verified mechanically by Lean's kernel and
+    independent external checkers.
+
+fidelity:
+  divergences: >-
+    None known. divisorCount m = (Nat.divisors m).card matches d(m) (the number of positive
+    divisors of m) and c N = sum_{k in Icc 1 (Nat.sqrt (N - 1))} (-1)^k * d(N - k^2) matches
+    Section 6 of arXiv:2612.14686v1 verbatim (note Nat.sqrt (N - 1) = floor(sqrt(N - 1))).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, Palomar live source_requirements and submission_contract checks,
+    and lake comparator across Lean and independent external checkers.
+
+alignment:
+  namespace: "OverpartitionParityBias"
+  statements:
+    - source: "Key odd-index divisor-square congruence S_odd(2^t) === 2 (mod 4)"
+      lean: "OverpartitionParityBias.S_odd_two_pow_mod_four"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves S_odd(2^t) % 4 = 2 for all t >= 2 via exact piecewise-linear bijections."
+    - source: "Step-2 recurrence c(2^(n+2)) === c(2^n) + 2*[n even] (mod 4)"
+      lean: "OverpartitionParityBias.c_two_pow_add_two_mod_four"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves the modulo-4 step-2 recurrence for c(2^n) for all n >= 2."
+    - source: "arXiv:2612.14686v1, Section 6, Conjecture 6.12 (remainder form)"
+      lean: "OverpartitionParityBias.conjecture_6_12_mod_four"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves exact c(2^n) % 4 = 0, 1, 2, 1 for n % 4 = 0, 1, 2, 3 and all n >= 2."
+    - source: "arXiv:2612.14686v1, Section 6, Conjecture 6.12 (congruence form)"
+      lean: "OverpartitionParityBias.conjecture_6_12"
+      module: "Challenge"
+      status: "proved"
+      note: "Explicit ZMOD 4 form of Conjecture 6.12 for all n >= 2."
+    - source: "arXiv:2612.14686v1, Section 6, Conjecture 6.12 (period-4 congruence)"
+      lean: "OverpartitionParityBias.conjecture_6_12_periodic"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves c(2^(n+4)) === c(2^n) [ZMOD 4] for all n >= 2."
+
+acknowledgements: >-
+  Mathlib; Bipul Kumar Sarmah and Gitartha Kalita for arXiv:2612.14686v1; the Palomar
+  Registry and Lean Comparator tooling.
