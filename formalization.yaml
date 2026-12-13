@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Conjecture 3.7 of Booth and Vraciu (arXiv:2612.00554v1, Weak Lefschetz Property Matrices)"
+  description: >-
+    Lean 4 formalization and unconditional disproof of Conjecture 3.7 of Matthew Davidson Booth
+    and Adela Vraciu (arXiv:2612.00554v1, December 2026), which conjectured that the 2L x 2L
+    polynomial matrix A^(eps)(t) detecting the weak Lefschetz property for monomial almost
+    complete intersections in three variables satisfies
+    deg(det(A^(eps)(t))) = L^2 - a_3 * delta + max(0, delta - K + 2*a_3 - 3) for every valid
+    triple (K, L, a_3) with delta = L - K and eps in {0, 1}. Over every field F of
+    characteristic zero and for both parities eps in {0, 1}, we prove that (K, L, a_3) =
+    (5, 10, 5) — arising from (a_1, a_2, a_3) = (10, 15, 5) under the full geometric
+    Assumptions 1.2 — has deg(det(A^(eps)(t))) >= 83 > 82, and (6, 12, 6) — arising from
+    (12, 18, 6) under Assumptions 1.2 — has deg(det(A^(eps)(t))) >= 120 > 117 (gap >= 3).
+    The proof uses characteristic-zero field reduction to Z/19Z[t], an explicit unit
+    upper-triangular Toeplitz Schur complement via Chu-Vandermonde, weighted polynomial
+    reversal, and pivot-free Kronecker-packed LU certificates checked purely in Lean's kernel
+    without native_decide.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.AC", "math.CO"]
+  msc2020: ["13E10", "13D40", "15A15", "68V15"]
+
+sources:
+  - title: "Original Lean 4 disproof of Conjecture 3.7 of arXiv:2612.00554v1 (Booth-Vraciu WLP determinant degree)"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First disproof of Conjecture 3.7 of Booth and Vraciu (arXiv:2612.00554v1). Refutes the
+      conjectured degree formula over every field of characteristic zero, for both parities
+      eps in {0, 1}, and even under the full geometric Assumptions 1.2 and Notation 2.4, with
+      smallest counterexample (K, L, a_3) = (5, 10, 5) (degree >= 83 vs predicted 82) and
+      larger gap at (6, 12, 6) (degree >= 120 vs predicted 117). Verified inside Lean's pure
+      kernel via characteristic-zero reduction mod 19, a Chu-Vandermonde Schur complement,
+      weighted polynomial reversal, and Kronecker-packed LU certificates.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "A family of matrices detecting the weak Lefschetz property for monomial almost complete intersections in three variables"
+    authors:
+      - "Matthew Davidson Booth"
+      - "Adela Vraciu"
+    id: "arXiv:2612.00554v1"
+    type: "paper"
+    location: "Assumptions 1.2, Notation 2.4, Equations (10)-(12), and Conjecture 3.7 (https://arxiv.org/abs/2612.00554)"
+    relationship: "background"
+    note: >-
+      Constructs the 2L x 2L polynomial matrices A^(eps)(t) detecting the weak Lefschetz
+      property of F[x,y,z]/(x^(a_1+t), y^(a_2+t), z^(a_3+t), x^(a_1) y^(a_2) z^(a_3)), proves
+      det(A^(eps)(t)) is not identically zero, verifies the degree formula for a_3 = 1, and
+      poses Conjecture 3.7 for general triples (K, L, a_3), which this formalization disproves.
+    license: "arXiv-non-exclusive"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes polyChoose, boothVraciuMatrix, ValidTriple, SatisfiesAssumptions12, and
+    conjecturedDeg verbatim from arXiv:2612.00554v1 and proves over every field F of
+    characteristic zero:
+    (1) counterexample_5_10_5_eps0 & counterexample_5_10_5_eps1: (5,10,5) satisfies (12) and
+    Assumptions 1.2 via (10,15,5), conjecturedDeg = 82, and deg(det(A^(eps)(t))) >= 83;
+    (2) counterexample_6_12_6_eps0 & counterexample_6_12_6_eps1: (6,12,6) satisfies (12) and
+    Assumptions 1.2 via (12,18,6), conjecturedDeg = 117, and deg(det(A^(eps)(t))) >= 120;
+    (3) not_conjecture_3_7: refutation of Conjecture 3.7 under (12);
+    (4) not_conjecture_3_7_under_assumptions_1_2: refutation even under full Assumptions 1.2;
+    (5) conjecture_3_7_gap_at_least_three: gap >= 3 for both parities eps in {0, 1}.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent identified the quadratic deviation along the
+        boundary L = 2K, a_3 = K starting at K = 5, designed the mod-19 Chu-Vandermonde Schur
+        complement and pivot-free Kronecker-packed LU certificate architecture, wrote and
+        verified the Lean 4 proof on Lean v4.35.0 without native_decide or set_option, and
+        checked it with lake --wfail build, strict linters, Palomar live metadata validators,
+        and 6-kernel lake comparator --paranoid. The human author directed the research
+        workflow, audited novelty and definitions verbatim against the arXiv TeX source, and
+        reviewed the results.
+      cost:
+        wall_time: "under 2 hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open conjectures in 2026
+        arXiv preprints.
+  spend_usd: "subscription-based"
+  notes: >-
+    The counterexamples, algebraic reduction, and Lean 4 formalization were developed in a
+    human-directed, AI-assisted workflow and verified mechanically by Lean's kernel and
+    independent external checkers.
+
+fidelity:
+  divergences: >-
+    None known. polyChoose, boothVraciuMatrix, ValidTriple, SatisfiesAssumptions12, and
+    conjecturedDeg match Section 1 conventions, Assumptions 1.2, Notation 2.4, Equations
+    (10)-(12), and Conjecture 3.7 of arXiv:2612.00554v1 verbatim. Independently cross-checked
+    against Example 2.5 ((4,7,2) -> degree 43) from the paper.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, Palomar live source_requirements and submission_contract checks,
+    and 6-kernel lake comparator --paranoid.
+
+alignment:
+  namespace: "BoothVraciuWLP"
+  statements:
+    - source: "arXiv:2612.00554v1, Conjecture 3.7 — disproof over every char-0 field"
+      lean: "BoothVraciuWLP.not_conjecture_3_7"
+      module: "Challenge"
+      status: "proved"
+      note: "Refutes Conjecture 3.7 under Equation (12)."
+    - source: "arXiv:2612.00554v1, Conjecture 3.7 under full Assumptions 1.2 — disproof"
+      lean: "BoothVraciuWLP.not_conjecture_3_7_under_assumptions_1_2"
+      module: "Challenge"
+      status: "proved"
+      note: "Refutes Conjecture 3.7 even restricted to triples satisfying Assumptions 1.2 and Notation 2.4."
+    - source: "Smallest counterexample (K,L,a_3)=(5,10,5), eps=0"
+      lean: "BoothVraciuWLP.counterexample_5_10_5_eps0"
+      module: "Challenge"
+      status: "proved"
+      note: "Degree >= 83 > 82 under Assumptions 1.2 via (10,15,5)."
+    - source: "Smallest counterexample (K,L,a_3)=(5,10,5), eps=1"
+      lean: "BoothVraciuWLP.counterexample_5_10_5_eps1"
+      module: "Challenge"
+      status: "proved"
+      note: "Degree >= 83 > 82 under Assumptions 1.2 via (10,15,5)."
+    - source: "Counterexample (K,L,a_3)=(6,12,6), eps=0"
+      lean: "BoothVraciuWLP.counterexample_6_12_6_eps0"
+      module: "Challenge"
+      status: "proved"
+      note: "Degree >= 120 > 117 under Assumptions 1.2 via (12,18,6)."
+    - source: "Counterexample (K,L,a_3)=(6,12,6), eps=1"
+      lean: "BoothVraciuWLP.counterexample_6_12_6_eps1"
+      module: "Challenge"
+      status: "proved"
+      note: "Degree >= 120 > 117 under Assumptions 1.2 via (12,18,6)."
+    - source: "Gap >= 3 for both parities at (6,12,6)"
+      lean: "BoothVraciuWLP.conjecture_3_7_gap_at_least_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Actual degree exceeds Conjecture 3.7 by at least 3 for both eps = 0 and eps = 1."
+
+acknowledgements: >-
+  Mathlib; Matthew Davidson Booth and Adela Vraciu for arXiv:2612.00554v1; the Palomar
+  Registry and Lean Comparator tooling.

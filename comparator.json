@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BoothVraciuWLP.counterexample_5_10_5_eps0",
+    "BoothVraciuWLP.counterexample_5_10_5_eps1",
+    "BoothVraciuWLP.counterexample_6_12_6_eps0",
+    "BoothVraciuWLP.counterexample_6_12_6_eps1",
+    "BoothVraciuWLP.not_conjecture_3_7",
+    "BoothVraciuWLP.not_conjecture_3_7_under_assumptions_1_2",
+    "BoothVraciuWLP.conjecture_3_7_gap_at_least_three"
+  ],
+  "definition_names": [
+    "BoothVraciuWLP.polyChoose",
+    "BoothVraciuWLP.boothVraciuMatrix",
+    "BoothVraciuWLP.ValidTriple",
+    "BoothVraciuWLP.SatisfiesAssumptions12",
+    "BoothVraciuWLP.conjecturedDeg"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
