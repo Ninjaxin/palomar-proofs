@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Conjecture 4.2, Theorem 4.3, Corollaries 4.5-4.6 of arXiv:2612.03786v1 and Exact Minimum Subtraction Set Characterization"
+  description: >-
+    Lean 4 formalization resolving Section 4 of Takuto Maki (arXiv:2612.03786v1, December
+    2026) on extremal elements of the family S(W) of n-pile subtraction sets sharing
+    P-position set W. We disprove Conjecture 4.2 and all three of its conditional
+    consequences (Theorem 4.3, Corollary 4.5, and Corollary 4.6) in every dimension n >= 1,
+    starting directly with Maki's own illustrative Example W = 5*N_0 + {0, 1} (which in fact
+    has the unique minimum subtraction set S = {2, 3}, while (S - M) cap W = {0, 1} != {0}
+    and W \ {0} is not reflexive). More generally, the infinite family W_{n,m} = {x : x_0 mod
+    (3m+2) <= m}, S_{n,m} = {(m+1)e_0, (2m+1)e_0} yields unbounded failure |(S - M) cap W| =
+    m + 1 -> infinity in every dimension n >= 1. We also prove the exact necessary and
+    sufficient replacement theorem: S in S(W) is minimum iff S subseteq Ess(W), and S(W) has
+    a minimum element iff Ess(W) in S(W).
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["91A46", "05A17", "68V15"]
+
+sources:
+  - title: "Original Lean 4 disproof of Conjecture 4.2 (and conditional Theorem 4.3, Corollaries 4.5-4.6) of arXiv:2612.03786v1 with exact replacement characterization"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First disproof of Conjecture 4.2 and its conditional consequences (Theorem 4.3,
+      Corollary 4.5, Corollary 4.6) of Maki (arXiv:2612.03786v1) in every dimension n >= 1
+      via Maki's own Example W = 5*N_0 + {0, 1} (where S = {2, 3} is minimum) and an infinite
+      unbounded-failure family W_{n,m}, S_{n,m} (|(S - M) cap W| = m + 1), together with the
+      exact necessary-and-sufficient essential-move criterion Ess(W).
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "Extremal elements of the family of subtraction sets with common P-positions in subtraction games"
+    authors:
+      - "Takuto Maki"
+    id: "arXiv:2612.03786v1"
+    type: "paper"
+    location: "Sections 1-4 (Theorem 3.1, Conjecture 4.2, Theorem 4.3, Example, Corollaries 4.5 and 4.6) (https://arxiv.org/abs/2612.03786)"
+    relationship: "background"
+    note: >-
+      Studies the family S(W) of subtraction sets with P-position set W, poses Conjecture 4.2
+      ((S - M) cap W = {0} for minimum S), and deduces Theorem 4.3, Corollaries 4.5-4.6, and
+      the Example W = 5*N_0 + {0, 1} conditioned on Conjecture 4.2, all of which this
+      formalization refutes and replaces with the exact essential-move characterization.
+    license: "CC-BY-NC-ND-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes n-pile subtraction games on (N_0)^n from well-founded normal-play recursion
+    (pPositions, nPositions, dual, IsReflexive, subFamily, maxSubSet, IsMinInSubFamily,
+    essentialMoves) verbatim from arXiv:2612.03786v1 and proves:
+    (1) isMinInSubFamily_iff_subset_essentialMoves and exists_minInSubFamily_iff (exact
+    replacement theorems for Conjecture 4.2 and Corollary 4.6 in all dimensions n >= 1);
+    (2) maki_example_has_min_element (refuting Maki's Section 4 Example W = 5*N_0 + {0, 1});
+    (3) not_conjecture_4_2 and conjecture_4_2_unbounded_failure (unbounded failure in every
+    dimension n >= 1);
+    (4) not_theorem_4_3_conclusion, not_corollary_4_5_conclusion, and
+    not_corollary_4_6_conclusion (unconditional disproofs of all three conditional results).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent discovered the essential-move characterization
+        Ess(W), noticed that Maki's own Example W = 5*N_0 + {0, 1} is already a counterexample
+        with minimum subtraction set S = {2, 3}, generalized it to the unbounded-failure
+        family W_{n,m}, S_{n,m} in all dimensions n >= 1, wrote and verified the Lean 4 proof
+        on Lean v4.35.0, and checked it with lake build (--wfail), unused-variable/unused-tactic
+        linters, Palomar live metadata validators, and lake comparator --paranoid across 6
+        independent checkers (Lean default, Lean paranoid, lean4lean, nanoda, con-leche, and
+        con-ron). The human author directed the search toward disproofs of 2026 arXiv
+        conjectures, audited definitions verbatim against arXiv:2612.03786v1, and reviewed the
+        results.
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow prioritizing disproofs and structural
+        resolutions of named conjectures in fresh December 2026 arXiv preprints.
+  spend_usd: "subscription-based"
+  notes: >-
+    The counterexample family, essential-move characterization, and Lean 4 formalization were
+    developed in a human-directed, AI-assisted workflow and verified mechanically by Lean's
+    kernel and five independent external checkers.
+
+fidelity:
+  divergences: >-
+    None known. Pos n = Fin n -> N, setAdd, exact coordinatewise setSub, well-founded
+    normal-play pPositions, dual, IsReflexive, subFamily, maxSubSet, and IsMinInSubFamily
+    match Sections 1-4 of arXiv:2612.03786v1 verbatim (with no Nat truncation in subtraction).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, Palomar live source_requirements and submission_contract checks,
+    and lake comparator --paranoid across all 6 independent checkers.
+
+alignment:
+  namespace: "SubtractionGameExtremal"
+  statements:
+    - source: "Exact necessary-and-sufficient replacement for Conjecture 4.2"
+      lean: "SubtractionGameExtremal.isMinInSubFamily_iff_subset_essentialMoves"
+      module: "Challenge"
+      status: "proved"
+      note: "For S in S(W), S is minimum in S(W) iff S subseteq Ess(W)."
+    - source: "Exact necessary-and-sufficient replacement for Corollary 4.6"
+      lean: "SubtractionGameExtremal.exists_minInSubFamily_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "S(W) has a minimum element iff Ess(W) in S(W)."
+    - source: "Refutation of Maki's Section 4 Example W = 5*N_0 + {0, 1}"
+      lean: "SubtractionGameExtremal.maki_example_has_min_element"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves S = {2, 3} is minimum in S(W), (S - M) cap W != {0}, and W \\ {0} is not reflexive."
+    - source: "arXiv:2612.03786v1, Section 4, Conjecture 4.2 (disproof in every dimension n >= 1)"
+      lean: "SubtractionGameExtremal.not_conjecture_4_2"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct negation of Conjecture 4.2 for every n >= 1."
+    - source: "Unbounded failure of Conjecture 4.2 in every dimension n >= 1"
+      lean: "SubtractionGameExtremal.conjecture_4_2_unbounded_failure"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves |(S - M) cap W| >= K for a two-element minimum S and non-reflexive W \\ {0}."
+    - source: "arXiv:2612.03786v1, Section 4, Theorem 4.3 (unconditional disproof of conclusion)"
+      lean: "SubtractionGameExtremal.not_theorem_4_3_conclusion"
+      module: "Challenge"
+      status: "proved"
+      note: "Refutes that existence of a minimum in S(W) implies W \\ {0} is reflexive."
+    - source: "arXiv:2612.03786v1, Section 4, Corollary 4.5 (unconditional disproof of conclusion)"
+      lean: "SubtractionGameExtremal.not_corollary_4_5_conclusion"
+      module: "Challenge"
+      status: "proved"
+      note: "Refutes that (W \\ {0})* is minimum in S(W) whenever S(W) has a minimum."
+    - source: "arXiv:2612.03786v1, Section 4, Corollary 4.6 (unconditional disproof of conclusion)"
+      lean: "SubtractionGameExtremal.not_corollary_4_6_conclusion"
+      module: "Challenge"
+      status: "proved"
+      note: "Refutes the equivalence in Corollary 4.6 in every dimension n >= 1."
+
+acknowledgements: >-
+  Mathlib; Takuto Maki for arXiv:2612.03786v1; the Palomar Registry and Lean Comparator
+  tooling.

@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SubtractionGameExtremal.isMinInSubFamily_iff_subset_essentialMoves",
+    "SubtractionGameExtremal.exists_minInSubFamily_iff",
+    "SubtractionGameExtremal.maki_example_has_min_element",
+    "SubtractionGameExtremal.not_conjecture_4_2",
+    "SubtractionGameExtremal.conjecture_4_2_unbounded_failure",
+    "SubtractionGameExtremal.not_theorem_4_3_conclusion",
+    "SubtractionGameExtremal.not_corollary_4_5_conclusion",
+    "SubtractionGameExtremal.not_corollary_4_6_conclusion"
+  ],
+  "definition_names": [
+    "SubtractionGameExtremal.Pos",
+    "SubtractionGameExtremal.setAdd",
+    "SubtractionGameExtremal.setSub",
+    "SubtractionGameExtremal.coordSum",
+    "SubtractionGameExtremal.Move",
+    "SubtractionGameExtremal.isPPositionAux",
+    "SubtractionGameExtremal.pPositions",
+    "SubtractionGameExtremal.nPositions",
+    "SubtractionGameExtremal.dual",
+    "SubtractionGameExtremal.IsReflexive",
+    "SubtractionGameExtremal.subFamily",
+    "SubtractionGameExtremal.maxSubSet",
+    "SubtractionGameExtremal.IsMinInSubFamily",
+    "SubtractionGameExtremal.essentialMoves",
+    "SubtractionGameExtremal.e0",
+    "SubtractionGameExtremal.counterW",
+    "SubtractionGameExtremal.counterS"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
