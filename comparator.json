@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CGraphDQDilworth.counterexampleFamily_properties",
+    "CGraphDQDilworth.counterexample_H8",
+    "CGraphDQDilworth.not_mandalMannaConjecture",
+    "CGraphDQDilworth.not_mandalMannaConjectureAlg",
+    "CGraphDQDilworth.sanity_example_5_3"
+  ],
+  "definition_names": [
+    "CGraphDQDilworth.sumRev",
+    "CGraphDQDilworth.disjointUnionClique",
+    "CGraphDQDilworth.cGraphRev",
+    "CGraphDQDilworth.cGraph",
+    "CGraphDQDilworth.blockIdxRev",
+    "CGraphDQDilworth.blockIdx",
+    "CGraphDQDilworth.transmission",
+    "CGraphDQDilworth.distMatrix",
+    "CGraphDQDilworth.distSignlessLaplacian",
+    "CGraphDQDilworth.VicinalLe",
+    "CGraphDQDilworth.IsVicinalChain",
+    "CGraphDQDilworth.IsVicinalAntichain",
+    "CGraphDQDilworth.dilworthNumber",
+    "CGraphDQDilworth.localDQEigenvalues",
+    "CGraphDQDilworth.AreTwins",
+    "CGraphDQDilworth.twinLocalDQEigenvalues",
+    "CGraphDQDilworth.dqEigenspaceMult",
+    "CGraphDQDilworth.dqAlgMult",
+    "CGraphDQDilworth.MandalMannaConjecture",
+    "CGraphDQDilworth.MandalMannaConjectureAlg",
+    "CGraphDQDilworth.counterexampleSeq"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
