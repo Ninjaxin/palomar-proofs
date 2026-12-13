@@ -1,0 +1,127 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Written on the Wall II (Graffiti.pc) Conjecture #242 and Stronger Sharp Diameter Bound"
+  description: >-
+    Lean 4 formalization and complete proof of Written on the Wall II (Graffiti.pc)
+    Conjecture #242 (open since 2007), together with a strictly stronger sharp integer
+    diameter bound. For every nontrivial finite tree G, letting S = N[D_2] be the closed
+    neighborhood of the set of degree-2 vertices, we prove c(G[S]) + diam(G) <= 2*gamma_t(G)
+    (sharp on P_4, where c = 1, diam = 3, gamma_t = 2), where c(G[S]) is the number of
+    connected components of G[S] and gamma_t(G) is the total domination number of G. Since
+    ecc_avg(G) <= diam(G), this immediately implies Conjecture #242:
+    gamma_t(G) >= (c(G[S]) + ecc_avg(G)) / 2. The statement matches
+    google-deepmind/formal-conjectures PR #8788 (GraphConjecture242.lean) verbatim.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C05", "05C12", "68V15"]
+
+sources:
+  - title: "Original Lean 4 proof of Written on the Wall II Conjecture #242 and sharp bound c(G[N[D_2]]) + diam(G) <= 2*gamma_t(G)"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First proof of Written on the Wall II Conjecture #242 and its strictly stronger sharp
+      integer diameter refinement c(G[N[D_2]]) + diam(G) <= 2*gamma_t(G) for all nontrivial
+      finite trees, via diametral-path double counting, a Universal Non-Leaf Branch Lemma,
+      and non-overlapping gap surplus allocation across on-path intervals of G[N[D_2]].
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "Written on the Wall II (Graffiti.pc) Conjecture #242"
+    authors:
+      - "Ermelinda DeLaVina"
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/"
+    type: "website"
+    location: "Conjecture #242 (status: open since 2007)"
+    relationship: "background"
+    note: >-
+      Poses Conjecture #242: if G is a tree, then gamma_t(G) >= (c(G[N[S]]) + ecc_avg(G)) / 2,
+      where S is the set of vertices of degree two. Formalized as an open problem in
+      google-deepmind/formal-conjectures PR #8788 (GraphConjecture242.lean).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes verticesOfDegree, openNeighborhoodOf, closedNeighborhoodOf, IsTotalDominating,
+    IsTotalNDominatingSet, totalDominationNumber, and averageEccentricity matching
+    google-deepmind/formal-conjectures PR #8788 verbatim, and proves:
+    (1) strong_diameter_bound: c(G[N[D_2]]) + diam(G) <= 2 * gamma_t(G) for all nontrivial
+    finite trees G (sharp on P_4);
+    (2) conjecture242: (c(G[N[D_2]]) + ecc_avg(G)) / 2 <= gamma_t(G) for all nontrivial
+    finite trees G.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent audited open Written on the Wall II
+        conjectures for novelty, discovered the stronger sharp integer bound
+        c(G[N[D_2]]) + diam(G) <= 2*gamma_t(G) via diametral-path branch surplus allocation,
+        wrote and verified the Lean 4 proof on Lean v4.35.0, and checked it with lake build
+        (--wfail), unused-variable/unused-tactic linters, Palomar live metadata validators,
+        and lake comparator. The human author directed the research workflow, audited
+        novelty and definition fidelity against UHD WOWII and formal-conjectures PR #8788,
+        and reviewed the results.
+      cost:
+        wall_time: "under 2 hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open conjectures in
+        Written on the Wall II, with automated novelty checks and C/Python verification
+        prior to Lean 4 formalization.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematical proof and Lean 4 formalization were developed in a human-directed,
+    AI-assisted workflow and verified mechanically by Lean's kernel and independent
+    external checkers.
+
+fidelity:
+  divergences: >-
+    None known. All graph definitions and the theorem signature of conjecture242 match
+    google-deepmind/formal-conjectures PR #8788 (GraphConjecture242.lean) and UHD Written on
+    the Wall II Conjecture #242 verbatim. The nontriviality hypothesis [Nontrivial V] is
+    necessary because a 1-vertex tree has no total dominating set.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, Palomar live source_requirements and submission_contract checks,
+    and lake comparator across Lean and independent external checkers.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture242"
+  statements:
+    - source: "Stronger sharp integer diameter bound c(G[N[D_2]]) + diam(G) <= 2*gamma_t(G)"
+      lean: "WrittenOnTheWallII.GraphConjecture242.strong_diameter_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves c(G[S]) + diam(G) <= 2 * gamma_t(G) for every nontrivial finite tree G (sharp on P_4)."
+    - source: "Written on the Wall II Conjecture #242 (formal-conjectures PR #8788 verbatim)"
+      lean: "WrittenOnTheWallII.GraphConjecture242.conjecture242"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact type match with FormalConjectures/WrittenOnTheWallII/GraphConjecture242.lean."
+
+acknowledgements: >-
+  Mathlib; Ermelinda DeLaVina and Written on the Wall II (Graffiti.pc); the
+  google-deepmind/formal-conjectures contributors; the Palomar Registry and Lean Comparator
+  tooling.

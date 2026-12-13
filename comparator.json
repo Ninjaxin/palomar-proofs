@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture242.strong_diameter_bound",
+    "WrittenOnTheWallII.GraphConjecture242.conjecture242"
+  ],
+  "definition_names": [
+    "SimpleGraph.verticesOfDegree",
+    "SimpleGraph.openNeighborhoodOf",
+    "SimpleGraph.closedNeighborhoodOf",
+    "SimpleGraph.IsTotalDominating",
+    "SimpleGraph.totalDominationNumber",
+    "SimpleGraph.averageEccentricity"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
