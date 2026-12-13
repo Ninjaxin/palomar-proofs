@@ -1,0 +1,150 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Conjecture 12 of Bozovic (arXiv:2610.01584v1, k-Limited Domination of Sierpinski Graphs)"
+  description: >-
+    Lean 4 formalization and unconditional proof of Conjecture 12 of Dragana Bozovic
+    (arXiv:2610.01584v1, October 2026), completely determining the k-limited domination number
+    of every Sierpinski graph: gamma_k^L(S(n, m)) = (m - k) * m^(n - 1) for all integers
+    n >= 1 and 1 <= k <= m - 1. The upper bound uses a parity-uniform symmetric circulant
+    construction on the last two coordinates; the lower bound partitions S(n, m) into m^(n - 2)
+    super-blocks (copies of S(2, m)) and shows any super-block with an empty base clique
+    contributes at least (m - 1)(m - k + 1) = m(m - k) + (k - 1) vertices. Furthermore, we
+    refute a gap in the paper's Section 5 proofs of Theorems 10 and 11 (which assumed every base
+    clique meets every k-limited dominating set) by constructing, for all n >= 3 and m >= 3, a
+    minimum 1-limited dominating set leaving m^(n - 2) base cliques empty, while proving exact
+    base-clique rigidity (|D cap C| = m - k for every base clique C) for all k >= 2.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.CO", "cs.DM"]
+  msc2020: ["05C69", "05C76", "68V15"]
+
+sources:
+  - title: "Original Lean 4 proof of Conjecture 12 of arXiv:2610.01584v1 (k-limited domination of Sierpinski graphs) and base-clique dichotomy"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First proof of Conjecture 12 of Dragana Bozovic (arXiv:2610.01584v1), establishing
+      gamma_k^L(S(n, m)) = (m - k) * m^(n - 1) for all n >= 1 and 1 <= k <= m - 1. Also
+      identifies and formally refutes the intermediate base-clique non-emptiness claim used in
+      the paper's proofs of Theorems 10 and 11 (giving explicit minimum 1-limited dominating
+      sets with empty base cliques for all n >= 3, m >= 3) and proves exact base-clique
+      rigidity for all k >= 2.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "On k-limited domination: complexity and Sierpinski graphs"
+    authors:
+      - "Dragana Bozovic"
+    id: "arXiv:2610.01584v1"
+    type: "paper"
+    location: "Section 2 (Definitions), Section 5 (Theorems 10-11), and Section 6 (Conjecture 12) (https://arxiv.org/abs/2610.01584)"
+    relationship: "background"
+    note: >-
+      Establishes NP-completeness of k-limited domination on general and planar graphs,
+      considers S(n, m) for k = 1 and m = 3 in Section 5, and poses Conjecture 12 to completely
+      determine gamma_k^L(S(n, m)) for all n >= 1 and 1 <= k <= m - 1, which this formalization
+      proves unconditionally.
+    license: "arXiv-non-exclusive"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes IsDominatingSet, IsKLimitedDominatingSet, kLimitedDomNum, sierpinskiGraph, and
+    baseClique verbatim from Section 2 of arXiv:2610.01584v1 and proves:
+    (1) kLimitedDomNum_sierpinski_le & kLimitedDomNum_sierpinski_ge & conjecture_12:
+    gamma_k^L(S(n, m)) = (m - k) * m^(n - 1) for all n >= 1, 1 <= k <= m - 1;
+    (2) exists_kLimitedDom_with_empty_base_clique: for all n >= 3, m >= 2, k >= 1, a k-limited
+    dominating set disjoint from a base clique;
+    (3) exists_min_one_limited_dom_with_empty_base_clique: for all n >= 3, m >= 3, a minimum
+    1-limited dominating set disjoint from a base clique;
+    (4) card_inter_baseClique_eq_of_min_kLimitedDom: for all n >= 1, 2 <= k <= m - 1, every
+    minimum k-limited dominating set meets every base clique in exact size m - k.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent discovered the symmetric circulant upper-bound
+        construction, the super-block S(2, m) lower bound, the counterexample to the Section 5
+        base-clique claim (including minimum 1-limited dominating sets), and the k >= 2 rigidity
+        theorem, wrote and verified the Lean 4 proof on Lean v4.35.0, and checked it with
+        lake --wfail build, strict linters, Palomar live metadata validators, and 6-kernel
+        lake comparator --paranoid. The human author directed the research workflow, audited
+        novelty and definitions verbatim against the arXiv TeX source, and reviewed the results.
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open conjectures in 2026
+        arXiv preprints.
+  spend_usd: "subscription-based"
+  notes: >-
+    The proofs, counterexamples, and Lean 4 formalization were developed in a human-directed,
+    AI-assisted workflow and verified mechanically by Lean's kernel and independent external
+    checkers.
+
+fidelity:
+  divergences: >-
+    None known. IsDominatingSet, IsKLimitedDominatingSet, kLimitedDomNum, sierpinskiGraph, and
+    baseClique match Section 2 of arXiv:2610.01584v1 verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, Palomar live source_requirements and submission_contract checks,
+    and 6-kernel lake comparator --paranoid.
+
+alignment:
+  namespace: "SierpinskiKLimitedDom"
+  statements:
+    - source: "arXiv:2610.01584v1, Conjecture 12 (exact value)"
+      lean: "SierpinskiKLimitedDom.conjecture_12"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves gamma_k^L(S(n, m)) = (m - k) * m^(n - 1) for all n >= 1, 1 <= k <= m - 1."
+    - source: "Upper bound for Conjecture 12"
+      lean: "SierpinskiKLimitedDom.kLimitedDomNum_sierpinski_le"
+      module: "Challenge"
+      status: "proved"
+      note: "Symmetric circulant construction achieving size (m - k) * m^(n - 1)."
+    - source: "Lower bound for Conjecture 12"
+      lean: "SierpinskiKLimitedDom.kLimitedDomNum_sierpinski_ge"
+      module: "Challenge"
+      status: "proved"
+      note: "Super-block S(2, m) partition lower bound."
+    - source: "Refutation of Section 5 base-clique claim (general k)"
+      lean: "SierpinskiKLimitedDom.exists_kLimitedDom_with_empty_base_clique"
+      module: "Challenge"
+      status: "proved"
+      note: "For all n >= 3, m >= 2, k >= 1, a k-limited dominating set missing a base clique."
+    - source: "Refutation of Section 5 base-clique claim (minimum 1-limited set)"
+      lean: "SierpinskiKLimitedDom.exists_min_one_limited_dom_with_empty_base_clique"
+      module: "Challenge"
+      status: "proved"
+      note: "For all n >= 3, m >= 3, a minimum 1-limited dominating set missing a base clique."
+    - source: "Sharp rigidity for k >= 2"
+      lean: "SierpinskiKLimitedDom.card_inter_baseClique_eq_of_min_kLimitedDom"
+      module: "Challenge"
+      status: "proved"
+      note: "For all n >= 1 and 2 <= k <= m - 1, every minimum k-limited dominating set meets every base clique in exact size m - k."
+
+acknowledgements: >-
+  Mathlib; Dragana Bozovic for arXiv:2610.01584v1; the Palomar Registry and Lean Comparator
+  tooling.

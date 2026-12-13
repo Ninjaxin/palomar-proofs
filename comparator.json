@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SierpinskiKLimitedDom.kLimitedDomNum_sierpinski_le",
+    "SierpinskiKLimitedDom.kLimitedDomNum_sierpinski_ge",
+    "SierpinskiKLimitedDom.conjecture_12",
+    "SierpinskiKLimitedDom.exists_kLimitedDom_with_empty_base_clique",
+    "SierpinskiKLimitedDom.exists_min_one_limited_dom_with_empty_base_clique",
+    "SierpinskiKLimitedDom.card_inter_baseClique_eq_of_min_kLimitedDom"
+  ],
+  "definition_names": [
+    "SierpinskiKLimitedDom.IsDominatingSet",
+    "SierpinskiKLimitedDom.IsKLimitedDominatingSet",
+    "SierpinskiKLimitedDom.kLimitedDomNum",
+    "SierpinskiKLimitedDom.sierpinskiGraph",
+    "SierpinskiKLimitedDom.baseClique"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
