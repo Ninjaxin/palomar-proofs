@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WellVeCoveredGirth8.wellVeCovered_egirth_ge_eight_iso_C9",
+    "WellVeCoveredGirth8.conjecture_5_5",
+    "WellVeCoveredGirth8.wellVeCovered_girth_ge_eight_eq_nine",
+    "WellVeCoveredGirth8.cycleGraph_nine_satisfies_hypotheses"
+  ],
+  "definition_names": [
+    "WellVeCoveredGirth8.VeDominatesEdge",
+    "WellVeCoveredGirth8.IsVeDominating",
+    "WellVeCoveredGirth8.IsIndepFinset",
+    "WellVeCoveredGirth8.IsMinIndepVeDominating",
+    "WellVeCoveredGirth8.IsWellVeCovered"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

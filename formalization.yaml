@@ -1,0 +1,143 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Proof of Conjecture 5.5 of arXiv:2612.08962v1 (No Connected Well-ve-Covered Graph with Minimum Degree >= 2 Has Girth 8)"
+  description: >-
+    Lean 4 formalization and complete proof of Conjecture 5.5 of Yasemin Buyukcolak and
+    Kirsti Kuenzel (arXiv:2612.08962v1, December 2026), which conjectured that no connected
+    well-ve-covered graph G with minimum degree delta(G) >= 2 has girth g(G) = 8. We prove
+    the stronger structural classification: every finite, simple, connected, well-ve-covered
+    graph G with delta(G) >= 2 and extended girth egirth(G) >= 8 is isomorphic to the
+    9-cycle C_9. Consequently, no such graph has girth 8 (resolving Conjecture 5.5), C_9 is
+    the unique connected well-ve-covered graph with delta(G) >= 2 and g(G) >= 8, and the
+    girth bound for connected proper well-ve-covered graphs with delta(G) >= 2 drops from 8
+    to 7. We also formally verify that C_9 itself satisfies all hypotheses.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C69", "05C38", "05C75", "68V15"]
+
+sources:
+  - title: "Original Lean 4 proof of Conjecture 5.5 of arXiv:2612.08962v1 (C_9 uniqueness for well-ve-covered graphs of girth >= 8)"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First proof of Conjecture 5.5 of Buyukcolak and Kuenzel (arXiv:2612.08962v1): extends
+      their girth-9 C_9 characterization down to girth >= 8 by analyzing minimal independent
+      ve-dominating sets and efficient dominating sets D, showing the existence of a 9-cycle
+      with two degree-2 centers in D, eliminating blocked external degree-2 centers via
+      girth-8 exchange arguments, forcing the third center on the 9-cycle to have degree 2,
+      and concluding G is isomorphic to C_9.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "Girth Bounds for Well-ve-Covered Graphs"
+    authors:
+      - "Yasemin Buyukcolak"
+      - "Kirsti Kuenzel"
+    id: "arXiv:2612.08962v1"
+    type: "paper"
+    location: "Section 2 (Preliminaries), Section 3 (Corollary 3.6, Lemma 3.8), Section 4, Section 5 (Conjecture 5.5) (https://arxiv.org/abs/2612.08962)"
+    relationship: "background"
+    note: >-
+      Establishes that every connected well-ve-covered graph with delta(G) >= 2 has girth at
+      most 9 with equality only for C_9, proves structural results for girth >= 8 (efficient
+      dominating sets and existence of a degree-2 center), and poses Conjecture 5.5 (no
+      connected well-ve-covered graph with delta(G) >= 2 has girth 8), which this
+      formalization resolves.
+    license: "CC-BY-NC-ND-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes vertex-edge domination (VeDominatesEdge, IsVeDominating), minimal independent
+    ve-dominating sets (IsIndepFinset, IsMinIndepVeDominating), and well-ve-covered graphs
+    (IsWellVeCovered) verbatim from Section 2 of arXiv:2612.08962v1, and proves:
+    (1) wellVeCovered_egirth_ge_eight_iso_C9: every finite simple connected well-ve-covered
+    graph G with delta(G) >= 2 and egirth(G) >= 8 is isomorphic to cycleGraph 9;
+    (2) conjecture_5_5: no such graph has G.girth = 8;
+    (3) wellVeCovered_girth_ge_eight_eq_nine: every such graph with G.girth >= 8 has
+    G.girth = 9;
+    (4) cycleGraph_nine_satisfies_hypotheses: non-vacuousness check showing cycleGraph 9 is
+    connected, well-ve-covered, has minDegree >= 2, and girth = 9.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent developed the girth-8 extension of the C_9
+        characterization (including the girth-8 9-cycle forcing and blocked-center elimination
+        exchange arguments), wrote and verified the complete Lean 4 proof on Lean v4.35.0,
+        and checked it with lake build (--wfail), unused-variable/unused-tactic linters,
+        Palomar live metadata validators, and lake comparator (Lean kernel, con-ron, and
+        nanoda). The human author directed the problem selection and priority strategy,
+        audited the formal definitions against Section 2 and Conjecture 5.5 of
+        arXiv:2612.08962v1, and reviewed the results.
+      cost:
+        wall_time: "under 3 hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open conjectures in fresh
+        December 2026 arXiv preprints, cross-checked verbatim against the paper's definitions.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematical proof and Lean 4 formalization were developed in a human-directed,
+    AI-assisted workflow and verified mechanically by Lean's kernel, con-ron, and nanoda.
+
+fidelity:
+  divergences: >-
+    None known. VeDominatesEdge, IsVeDominating, IsIndepFinset, IsMinIndepVeDominating, and
+    IsWellVeCovered match Section 2 of arXiv:2612.08962v1 verbatim. Mathlib's SimpleGraph V
+    with [Fintype V] represents finite simple undirected graphs, G.Connected connectivity,
+    G.minDegree minimum degree delta(G), G.egirth extended girth (with top for acyclic
+    graphs), and G.girth = G.egirth.toNat finite girth.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, Palomar live source_requirements and submission_contract checks,
+    and lake comparator across Lean, con-ron, and nanoda.
+
+alignment:
+  namespace: "WellVeCoveredGirth8"
+  statements:
+    - source: "arXiv:2612.08962v1, Section 5, Conjecture 5.5 (structural C_9 uniqueness for egirth >= 8)"
+      lean: "WellVeCoveredGirth8.wellVeCovered_egirth_ge_eight_iso_C9"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves every finite simple connected well-ve-covered graph with delta(G) >= 2 and egirth(G) >= 8 is isomorphic to cycleGraph 9."
+    - source: "arXiv:2612.08962v1, Section 5, Conjecture 5.5 (no girth-8 graph)"
+      lean: "WellVeCoveredGirth8.conjecture_5_5"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves G.girth != 8 for every finite simple connected well-ve-covered graph with delta(G) >= 2."
+    - source: "arXiv:2612.08962v1, Section 5, consequence of Conjecture 5.5 (girth >= 8 implies girth = 9)"
+      lean: "WellVeCoveredGirth8.wellVeCovered_girth_ge_eight_eq_nine"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves G.girth = 9 whenever delta(G) >= 2 and G.girth >= 8."
+    - source: "Non-vacuousness check for cycleGraph 9"
+      lean: "WellVeCoveredGirth8.cycleGraph_nine_satisfies_hypotheses"
+      module: "Challenge"
+      status: "proved"
+      note: "Verifies cycleGraph 9 is connected, well-ve-covered, has minDegree >= 2, and girth = 9."
+
+acknowledgements: >-
+  Mathlib; Yasemin Buyukcolak and Kirsti Kuenzel for arXiv:2612.08962v1; the Palomar
+  Registry and Lean Comparator tooling.
