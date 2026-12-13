@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CycleColorChangeRamsey.cycleColorChanges_eq_incident_diff",
+    "CycleColorChangeRamsey.cycleColorChangeRamsey_odd_lower_bound",
+    "CycleColorChangeRamsey.cycleColorChangeRamsey_three_lower_bound",
+    "CycleColorChangeRamsey.cycleColorChangeRamsey_odd_exact_base",
+    "CycleColorChangeRamsey.cycleColorChangeRamsey_three_four",
+    "CycleColorChangeRamsey.disprove_conjecture24",
+    "CycleColorChangeRamsey.spanningCycleColorChanges_odd_ge"
+  ],
+  "definition_names": [
+    "CycleColorChangeRamsey.cycleColorChanges",
+    "CycleColorChangeRamsey.HasCycleWithAtMostColorChanges",
+    "CycleColorChangeRamsey.cycleColorChangeRamsey",
+    "CycleColorChangeRamsey.spanningCycleColorChanges"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

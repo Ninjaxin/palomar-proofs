@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Quantitative Disproof of Conjecture 24 of Allen-Bottcher-Clemens-Hamann-Skokan-Taraz (arXiv:2607.03243v1)"
+  description: >-
+    Lean 4 formalization and quantitative disproof of Conjecture 24 (Section 6) of Peter Allen,
+    Julia Bottcher, Dennis Clemens, Fabian Hamann, Jozef Skokan, and Anusch Taraz
+    (arXiv:2607.03243v1, July 2026), which conjectured that R_k^k(C_n) = n for all k, n, where
+    R_q^k(G) is the smallest N such that every q-edge-colouring of K_N contains a copy of G
+    with at most k colour-change vertices. Using balanced blow-ups of an explicit
+    1-factorization of K_{k+1}, we prove the quantitative linear lower bound
+    R_k^k(C_n) >= n + floor((n - 1) / k) > n for every odd k >= 3 and every n >= k + 1 (in
+    particular R_3^3(C_n) >= n + floor((n - 1) / 3) for every n >= 4), determine the exact
+    threshold value R_k^k(C_{k+1}) = k + 2 for every odd k >= 3 (including the smallest
+    counterexample R_3^3(C_4) = 5), and deduce the spanning colour-change lower bound
+    kappa_k(C_n) >= k + 1 for every odd k >= 3 and n >= k + 1.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05D10", "05C38", "68V15"]
+
+sources:
+  - title: "Original Lean 4 quantitative disproof of Conjecture 24 of arXiv:2607.03243v1 (Cycle Ramsey numbers with few colour changes)"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First disproof of Conjecture 24 of Allen, Bottcher, Clemens, Hamann, Skokan, and Taraz
+      (arXiv:2607.03243v1). Proves the linear lower bound R_k^k(C_n) >= n + floor((n - 1) / k)
+      for every odd k >= 3 and n >= k + 1 via balanced blow-ups of a 1-factorization of K_{k+1},
+      proves exact R_k^k(C_{k+1}) = k + 2 (in particular R_3^3(C_4) = 5), and proves
+      kappa_k(C_n) >= k + 1.
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "On Ramsey-type problems for paths and cycles with few colour changes"
+    authors:
+      - "Peter Allen"
+      - "Julia Bottcher"
+      - "Dennis Clemens"
+      - "Fabian Hamann"
+      - "Jozef Skokan"
+      - "Anusch Taraz"
+    id: "arXiv:2607.03243v1"
+    type: "paper"
+    location: "Definitions 6-7 and Section 6, Conjecture 24 (https://arxiv.org/abs/2607.03243)"
+    relationship: "background"
+    note: >-
+      Introduces the colour-change Ramsey number R_q^k(G) and spanning parameter kappa_q(G),
+      determines R_3^1(P_n) and R_3^2(C_n) asymptotically, and poses Conjecture 24 asserting
+      R_k^k(C_n) = n for all k, n, which this formalization quantitatively refutes.
+    license: "arXiv-non-exclusive"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes cycleColorChanges, HasCycleWithAtMostColorChanges, cycleColorChangeRamsey
+    (R_q^k(C_n)), and spanningCycleColorChanges (kappa_q(C_n)) verbatim from arXiv:2607.03243v1
+    (with kernel-verified equivalence cycleColorChanges_eq_incident_diff matching Definition 6),
+    and proves:
+    (1) cycleColorChangeRamsey_odd_lower_bound: R_k^k(C_n) >= n + floor((n - 1) / k) for all
+    odd k >= 3 and n >= k + 1;
+    (2) cycleColorChangeRamsey_three_lower_bound: R_3^3(C_n) >= n + floor((n - 1) / 3) for all
+    n >= 4;
+    (3) cycleColorChangeRamsey_odd_exact_base & cycleColorChangeRamsey_three_four:
+    R_k^k(C_{k+1}) = k + 2 for all odd k >= 3, and R_3^3(C_4) = 5;
+    (4) disprove_conjecture24: refutation of Conjecture 24;
+    (5) spanningCycleColorChanges_odd_ge: kappa_k(C_n) >= k + 1 for all odd k >= 3, n >= k + 1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent discovered the balanced 1-factorization
+        blow-up construction and monochromatic-arc decomposition argument giving the linear
+        lower bound R_k^k(C_n) >= n + floor((n - 1) / k) and exact R_k^k(C_{k+1}) = k + 2,
+        wrote and verified the Lean 4 proof on Lean v4.35.0, and checked it with lake --wfail
+        build, strict linters, Palomar live metadata validators, and 6-kernel lake comparator
+        --paranoid. The human author directed the research workflow, audited novelty and
+        definitions verbatim against the arXiv TeX source, and reviewed the results.
+      cost:
+        wall_time: "under 2 hours"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow targeting open conjectures in 2026
+        arXiv preprints.
+  spend_usd: "subscription-based"
+  notes: >-
+    The counterexample constructions, arc-decomposition proof, and Lean 4 formalization were
+    developed in a human-directed, AI-assisted workflow and verified mechanically by Lean's
+    kernel and independent external checkers.
+
+fidelity:
+  divergences: >-
+    None known. Definitions 6-7 and kappa_q(G) match arXiv:2607.03243v1 verbatim;
+    cycleColorChanges_eq_incident_diff formally verifies agreement with Definition 6's
+    incident-edge formulation.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, Palomar live source_requirements and submission_contract checks,
+    and 6-kernel lake comparator --paranoid.
+
+alignment:
+  namespace: "CycleColorChangeRamsey"
+  statements:
+    - source: "arXiv:2607.03243v1, Conjecture 24 — refutation"
+      lean: "CycleColorChangeRamsey.disprove_conjecture24"
+      module: "Challenge"
+      status: "proved"
+      note: "Unconditional disproof of R_k^k(C_n) = n."
+    - source: "Quantitative linear lower bound for all odd k >= 3 and n >= k + 1"
+      lean: "CycleColorChangeRamsey.cycleColorChangeRamsey_odd_lower_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves R_k^k(C_n) >= n + floor((n - 1) / k) > n."
+    - source: "Central case k = 3 linear lower bound"
+      lean: "CycleColorChangeRamsey.cycleColorChangeRamsey_three_lower_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves R_3^3(C_n) >= n + floor((n - 1) / 3) for all n >= 4."
+    - source: "Exact threshold R_k^k(C_{k+1}) = k + 2 for all odd k >= 3"
+      lean: "CycleColorChangeRamsey.cycleColorChangeRamsey_odd_exact_base"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact value matching pigeonhole upper bound."
+    - source: "Smallest counterexample R_3^3(C_4) = 5"
+      lean: "CycleColorChangeRamsey.cycleColorChangeRamsey_three_four"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact evaluation R_3^3(C_4) = 5 != 4."
+    - source: "Spanning colour-change lower bound kappa_k(C_n) >= k + 1"
+      lean: "CycleColorChangeRamsey.spanningCycleColorChanges_odd_ge"
+      module: "Challenge"
+      status: "proved"
+      note: "Lower bound on kappa_k(C_n) for all odd k >= 3 and n >= k + 1."
+    - source: "Verbatim equivalence with Definition 6 of arXiv:2607.03243v1"
+      lean: "CycleColorChangeRamsey.cycleColorChanges_eq_incident_diff"
+      module: "Challenge"
+      status: "proved"
+      note: "Verifies cycleColorChanges matches incident-edge colour-change definition."
+
+acknowledgements: >-
+  Mathlib; Peter Allen, Julia Bottcher, Dennis Clemens, Fabian Hamann, Jozef Skokan, and Anusch
+  Taraz for arXiv:2607.03243v1; the Palomar Registry and Lean Comparator tooling.
