@@ -1,0 +1,146 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Disproof of Conjecture 3.1 of arXiv:2612.16288v1 and Unboundedness of chi_lat on Connected Unicyclic Tripartite Graphs"
+  description: >-
+    Lean 4 formalization and strong disproof of Conjecture 3.1 of Gee-Choon Lau
+    (arXiv:2612.16288v1, December 2026), which conjectured that every connected unicyclic
+    tripartite graph G satisfies chi_lat(G) = 3. We refute Conjecture 3.1 in two ways:
+    (1) for every k >= 3, the generalized sunlet G_k = C_3 o K-bar_k (a triangle with k
+    pendant leaves on each vertex) is connected, unicyclic, and tripartite with exact
+    local antimagic total chromatic number chi_lat(G_k) = 4 (giving a concrete 12-vertex
+    counterexample G_3); and (2) chi_lat(G) is in fact unbounded over finite connected
+    unicyclic tripartite graphs, via an explicit family of trees attached to a single
+    vertex of C_3 achieving chi_lat(U_r) >= r + 3 for every r >= 1.
+  authors:
+    - "Yuji Tsuzuki"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yuji Tsuzuki"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C78", "05C15", "68V15"]
+
+sources:
+  - title: "Original Lean 4 disproof of Conjecture 3.1 of arXiv:2612.16288v1 and unboundedness of chi_lat on connected unicyclic tripartite graphs"
+    authors:
+      - "Yuji Tsuzuki"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      First disproof of Conjecture 3.1 of Lau (arXiv:2612.16288v1): proves exact
+      chi_lat(C_3 o K-bar_k) = 4 for all k >= 3 (in particular a 12-vertex counterexample
+      at k = 3) via subset-sum elimination on leaf weights plus an explicit 4-coloring, and
+      proves chi_lat is unbounded on connected unicyclic tripartite graphs via rapid-degree
+      tower trees attached to one vertex of C_3 (chi_lat(U_r) >= r + 3 for all r >= 1).
+    license: "Apache-2.0"
+    author_endorsement: "n/a"
+  - title: "Cut-and-merge constructions for graphs with small local antimagic (total) chromatic number II: Graphs with pendant vertices"
+    authors:
+      - "Gee-Choon Lau"
+    id: "arXiv:2612.16288v1"
+    type: "paper"
+    location: "Section 1 (Definitions) and Section 3 (Conjecture 3.1) (https://arxiv.org/abs/2612.16288)"
+    relationship: "background"
+    note: >-
+      Defines local antimagic total labelings and chi_lat(G) in Section 1 and poses
+      Conjecture 3.1 in Section 3 (every connected unicyclic tripartite graph satisfies
+      chi_lat(G) = 3), which this formalization refutes with a 12-vertex counterexample and
+      an unboundedness theorem.
+    license: "CC-BY-NC-ND-4.0"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Formalizes local antimagic total labelings (TotalLabeling, val, weight,
+    IsLocalAntimagicTotal, numColors, chiLat) and connected unicyclic tripartite graphs
+    (IsConnectedUnicyclicTripartite) verbatim from arXiv:2612.16288v1 and proves:
+    (1) sunlet_chiLat_eq_four: chiLat (sunletGraph k) = 4 for every k >= 3;
+    (2) conjecture_3_1_false_order_12: sunletGraph 3 has 12 vertices, is connected,
+    unicyclic, and tripartite, and has chiLat = 4;
+    (3) tower_chiLat_ge: r + 3 <= chiLat (towerGraph r) for all r >= 1;
+    (4) chiLat_unbounded_on_connected_unicyclic_tripartite: for every K, there exists a
+    finite connected unicyclic tripartite graph with chiLat >= K;
+    (5) not_conjecture_3_1: direct negation of Conjecture 3.1.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini (Google DeepMind)"]
+      framework: "Antigravity"
+      tool_setup: >-
+        AI-assisted: an Antigravity coding agent discovered both the 12-vertex sunlet
+        counterexample family (chi_lat(G_k) = 4 for k >= 3) and the unboundedness tower
+        construction (chi_lat(U_r) >= r + 3), wrote and verified the Lean 4 proof on Lean
+        v4.35.0, and checked it with lake build (--wfail), unused-variable/unused-tactic
+        linters, Palomar live metadata validators, and lake comparator --paranoid across 6
+        independent checkers (Lean default, Lean paranoid, lean4lean, nanoda, con-leche,
+        and con-ron). The human author directed the research priority toward disproofs of
+        published 2026 arXiv conjectures, audited the definitions verbatim against
+        arXiv:2612.16288v1, and reviewed the results.
+      cost:
+        wall_time: "under 1 hour"
+        spend_usd: "subscription-based"
+        hardware: "cloud Linux VM"
+      prompting_notes: >-
+        Interactive research and formalization workflow prioritizing counterexamples and
+        disproofs of named conjectures in fresh December 2026 arXiv preprints.
+  spend_usd: "subscription-based"
+  notes: >-
+    The counterexample constructions, unboundedness proof, and Lean 4 formalization were
+    developed in a human-directed, AI-assisted workflow and verified mechanically by Lean's
+    kernel and five independent external checkers.
+
+fidelity:
+  divergences: >-
+    None known. TotalLabeling (bijection V + E -> {1, ..., |V| + |E|}), vertex weight
+    w_h(u) = h(u) + sum_{e ni u} h(e), IsLocalAntimagicTotal, numColors, chiLat, and
+    IsConnectedUnicyclicTripartite (connected, |E| = |V|, deleting one edge gives a spanning
+    tree, chromatic number 3) match Section 1 and Section 3 of arXiv:2612.16288v1 verbatim.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Verified mechanically with lake --wfail build Solution, strict unused-variable and
+    unused-tactic linters, Palomar live source_requirements and submission_contract checks,
+    and lake comparator --paranoid across all 6 independent checkers.
+
+alignment:
+  namespace: "LocalAntimagicTotalUnicyclic"
+  statements:
+    - source: "Exact counterexample family G_k = C_3 o K-bar_k (k >= 3) with chi_lat(G_k) = 4"
+      lean: "LocalAntimagicTotalUnicyclic.sunlet_chiLat_eq_four"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves chi_lat(G_k) = 4 for every k >= 3."
+    - source: "Concrete 12-vertex counterexample to arXiv:2612.16288v1 Conjecture 3.1"
+      lean: "LocalAntimagicTotalUnicyclic.conjecture_3_1_false_order_12"
+      module: "Challenge"
+      status: "proved"
+      note: "Certifies G_3 has 12 vertices, is connected, unicyclic, and tripartite, with chi_lat(G_3) = 4."
+    - source: "Tower-on-triangle lower bound chi_lat(U_r) >= r + 3"
+      lean: "LocalAntimagicTotalUnicyclic.tower_chiLat_ge"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves r + 3 <= chi_lat(U_r) for every r >= 1."
+    - source: "Unboundedness of chi_lat on connected unicyclic tripartite graphs"
+      lean: "LocalAntimagicTotalUnicyclic.chiLat_unbounded_on_connected_unicyclic_tripartite"
+      module: "Challenge"
+      status: "proved"
+      note: "Proves for every K there is a finite connected unicyclic tripartite graph with chi_lat >= K."
+    - source: "arXiv:2612.16288v1, Section 3, Conjecture 3.1 (negation)"
+      lean: "LocalAntimagicTotalUnicyclic.not_conjecture_3_1"
+      module: "Challenge"
+      status: "proved"
+      note: "Direct negation of Conjecture 3.1."
+
+acknowledgements: >-
+  Mathlib; Gee-Choon Lau for arXiv:2612.16288v1; the Palomar Registry and Lean Comparator
+  tooling.

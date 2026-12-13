@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LocalAntimagicTotalUnicyclic.sunlet_chiLat_eq_four",
+    "LocalAntimagicTotalUnicyclic.conjecture_3_1_false_order_12",
+    "LocalAntimagicTotalUnicyclic.tower_chiLat_ge",
+    "LocalAntimagicTotalUnicyclic.chiLat_unbounded_on_connected_unicyclic_tripartite",
+    "LocalAntimagicTotalUnicyclic.not_conjecture_3_1"
+  ],
+  "definition_names": [
+    "LocalAntimagicTotalUnicyclic.incidentEdgeFinset",
+    "LocalAntimagicTotalUnicyclic.TotalLabeling.val",
+    "LocalAntimagicTotalUnicyclic.TotalLabeling.weight",
+    "LocalAntimagicTotalUnicyclic.TotalLabeling.IsLocalAntimagicTotal",
+    "LocalAntimagicTotalUnicyclic.TotalLabeling.numColors",
+    "LocalAntimagicTotalUnicyclic.chiLat",
+    "LocalAntimagicTotalUnicyclic.SunletVert",
+    "LocalAntimagicTotalUnicyclic.sunletGraph",
+    "LocalAntimagicTotalUnicyclic.towerDeg",
+    "LocalAntimagicTotalUnicyclic.TowerVert",
+    "LocalAntimagicTotalUnicyclic.towerGraph"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}
